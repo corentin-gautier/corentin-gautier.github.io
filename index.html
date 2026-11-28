@@ -132,7 +132,7 @@
   <a class="skip-link" href="#contenu">Aller au contenu</a>
 
   <header class="site-header" grid="band">
-    <a class="wordmark" href="/" aria-label="Corentin Gautier, accueil">
+    <a class="wordmark" flex="inline center" href="/" aria-label="Corentin Gautier, accueil">
       <span class="wordmark__mark" aria-hidden="true">
         <svg viewBox="0 0 64 64" width="28" height="28">
           <path d="M16 48V36a20 20 0 0 1 20-20h12v12a20 20 0 0 1-20 20zl18-18" fill="none" stroke="currentColor" stroke-width="5"/>
@@ -142,7 +142,7 @@
       <span>Corentin Gautier</span>
     </a>
     <nav aria-label="Navigation principale">
-      <ul class="nav">
+      <ul class="nav" flex>
         <li><a href="#services">Services</a></li>
         <li><a href="#eco-conception">Éco-conception</a></li>
         <li><a href="#design">Réalisations</a></li>
@@ -150,7 +150,7 @@
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
-    <p class="meter site-header__end" data-page-meter>
+    <p class="meter site-header__end" flex="inline center" data-page-meter>
       <button class="meter__button" type="button" aria-describedby="meter-tip">
         <span class="visually-hidden">Poids chargé par cette page :</span>
         <span data-page-weight>&lt; 50&nbsp;ko</span>
@@ -174,7 +174,7 @@
       </h1>
       <svg class="hero__waves" data-waves></svg>
 
-      <ul class="hero__facts facts">
+      <ul class="hero__facts facts" flex="wrap">
         <li><span tag>lieu</span><strong>Bordeaux ou à distance</strong></li>
         <li><span tag>depuis</span><strong>2012</strong></li>
         <li><span tag>statut</span><strong>Disponible</strong></li>
@@ -202,37 +202,37 @@
 
       <ul class="rows">
         <li>
-          <div class="row__head"><svg width="64" height="64" data-sign="design"></svg><h3 class="row__title">Web design &amp; identité</h3></div>
+          <div class="row__head" flex="center"><svg width="64" height="64" data-sign="design"></svg><h3 class="row__title">Web design &amp; identité</h3></div>
           <div class="row__body">
-            <ul class="chips"><li>Maquettes</li><li>Design system</li><li>Logo</li><li>Charte graphique</li></ul>
+            <ul class="chips" flex="wrap"><li>Maquettes</li><li>Design system</li><li>Logo</li><li>Charte graphique</li></ul>
             <p>Des interfaces pensées pour vos contenus et pour les personnes qui les consultent.</p>
           </div>
         </li>
         <li>
-          <div class="row__head"><svg width="64" height="64" data-sign="wordpress"></svg><h3 class="row__title">Sites WordPress sur mesure</h3></div>
+          <div class="row__head" flex="center"><svg width="64" height="64" data-sign="wordpress"></svg><h3 class="row__title">Sites WordPress sur mesure</h3></div>
           <div class="row__body">
-            <ul class="chips"><li>Thème sur mesure</li><li>Blocs Gutenberg</li><li>WooCommerce</li></ul>
+            <ul class="chips" flex="wrap"><li>Thème sur mesure</li><li>Blocs Gutenberg</li><li>WooCommerce</li></ul>
             <p>De la maquette à la mise en ligne. Léger par défaut, et simple à mettre à jour par vos équipes.</p>
           </div>
         </li>
         <li>
-          <div class="row__head"><svg width="64" height="64" data-sign="hexagon"></svg><h3 class="row__title">Renfort front-end</h3></div>
+          <div class="row__head" flex="center"><svg width="64" height="64" data-sign="hexagon"></svg><h3 class="row__title">Renfort front-end</h3></div>
           <div class="row__body">
-            <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>React</li><li>Angular</li></ul>
+            <ul class="chips" flex="wrap"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>React</li><li>Angular</li></ul>
             <p>Pour une agence ou une équipe produit : intégration et développement.</p>
           </div>
         </li>
         <li>
-          <div class="row__head"><svg width="64" height="64" data-sign="phone"></svg><h3 class="row__title">Applis mobiles hybrides</h3></div>
+          <div class="row__head" flex="center"><svg width="64" height="64" data-sign="phone"></svg><h3 class="row__title">Applis mobiles hybrides</h3></div>
           <div class="row__body">
-            <ul class="chips"><li>iOS</li><li>Android</li><li>Capacitor</li></ul>
+            <ul class="chips" flex="wrap"><li>iOS</li><li>Android</li><li>Capacitor</li></ul>
             <p>Une application iOS et Android à partir d'une seule base de code web, de la maquette de l'interface au développement.</p>
           </div>
         </li>
         <li>
-          <div class="row__head"><svg width="64" height="64" data-sign="leaf"></svg><h3 class="row__title">Audits éco-conception</h3></div>
+          <div class="row__head" flex="center"><svg width="64" height="64" data-sign="leaf"></svg><h3 class="row__title">Audits éco-conception</h3></div>
           <div class="row__body">
-            <ul class="chips"><li>Poids</li><li>Performance</li><li>Référencement</li></ul>
+            <ul class="chips" flex="wrap"><li>Poids</li><li>Performance</li><li>Référencement</li></ul>
             <p>Un diagnostic chiffré de votre site existant et un plan d'actions priorisé, que je peux aussi mettre en œuvre.</p>
           </div>
         </li>
@@ -307,13 +307,13 @@
                 alt="Marketplace EasyNode : grille de cartes de nœuds blockchain sur fond jaune.">
             </picture>
           </div>
-          <ul class="chips"><li>Identité</li><li>Web design</li><li>Design system</li><li>Développement</li></ul>
+          <ul class="chips" flex="wrap"><li>Identité</li><li>Web design</li><li>Design system</li><li>Développement</li></ul>
           <h3 class="card__title">EasyNode</h3>
           <p>
             Refonte complète de la marque : logo, mascotte et charte graphique, puis le site vitrine
             et la marketplace, de la maquette au code.
           </p>
-          <p class="links">
+          <p class="links" flex="wrap">
             <a href="https://easy-node.xyz" target="_blank" rel="noopener noreferrer nofollow">Site vitrine</a>
             <a href="https://app.easy-node.xyz/" target="_blank" rel="noopener noreferrer nofollow">Marketplace</a>
             <a href="https://dribbble.com/shots/27145069-Easynode-Landing" rel="noopener" target="_blank">Dribbble</a>
@@ -327,10 +327,10 @@
                 alt="Page d'accueil du site Nouvelles Renaissances, avec sa recherche d'événements en une phrase.">
             </picture>
           </div>
-          <ul class="chips"><li>Web design</li></ul>
+          <ul class="chips" flex="wrap"><li>Web design</li></ul>
           <h3 class="card__title">Nouvelles Renaissances</h3>
           <p>Proposition de design pour le site Nouvelles Renaissances, festival en Centre-Val de Loire.</p>
-          <p class="links">
+          <p class="links" flex="wrap">
             <a href="https://dribbble.com/shots/24289872-Web-Design-for-Nouvelles-Renaissances" rel="noopener" target="_blank">Voir sur Dribbble</a>
           </p>
         </li>
@@ -342,10 +342,10 @@
                 alt="Interface de suivi de dossiers : fil d'étapes, fiche des tiers et synthèse financière.">
             </picture>
           </div>
-          <ul class="chips"><li>UI design</li><li>Application métier</li></ul>
+          <ul class="chips" flex="wrap"><li>UI design</li><li>Application métier</li></ul>
           <h3 class="card__title">UI Design pour l'ADEME</h3>
           <p>UI Design de l'outil interne de gestion des projets financés par l'ADEME.</p>
-          <p class="links">
+          <p class="links" flex="wrap">
             <a href="https://dribbble.com/shots/24287730-Project-Management-UI" rel="noopener" target="_blank">Voir sur Dribbble</a>
           </p>
         </li>
@@ -363,9 +363,9 @@
 
       <ul class="rows">
         <li>
-          <div class="row__head"><svg width="64" height="64" data-sign="sun"></svg><h3 class="row__title" accent>La Forge</h3></div>
+          <div class="row__head" flex="center"><svg width="64" height="64" data-sign="sun"></svg><h3 class="row__title" accent>La Forge</h3></div>
           <div class="row__body">
-            <ul class="chips"><li>WordPress</li><li>Timber / Twig</li><li>ACF</li><li>Docker</li><li>WooCommerce</li></ul>
+            <ul class="chips" flex="wrap"><li>WordPress</li><li>Timber / Twig</li><li>ACF</li><li>Docker</li><li>WooCommerce</li></ul>
             <p>
               Générateur de sites WordPress, en service depuis 2019, plus de 1&nbsp;300 commits. Une ligne de commande,
               et un projet complet tourne en local avec un thème sur mesure et les composants qu'un site utilise d'habitude.
@@ -374,42 +374,42 @@
           </div>
         </li>
         <li>
-          <div class="row__head"><svg width="64" height="64" data-sign="ripple"></svg><h3 class="row__title"><a href="https://corentingautier.dev/snap-carousel/">Snap Carousel</a></h3></div>
+          <div class="row__head" flex="center"><svg width="64" height="64" data-sign="ripple"></svg><h3 class="row__title"><a href="https://corentingautier.dev/snap-carousel/">Snap Carousel</a></h3></div>
           <div class="row__body">
-            <ul class="chips"><li>Web component</li><li>4&nbsp;kB</li><li>Open source</li></ul>
+            <ul class="chips" flex="wrap"><li>Web component</li><li>4&nbsp;kB</li><li>Open source</li></ul>
             <p>
               Un carrousel sans dépendance, bâti sur le défilement natif du navigateur (CSS scroll snap).
               Il se configure en HTML et ne télécharge que les fonctions utilisées.
             </p>
-            <p class="links">
+            <p class="links" flex="wrap">
               <a href="https://github.com/corentin-gautier/snap-carousel" rel="me noopener" target="_blank">Code source</a>
               <a href="https://www.npmjs.com/package/snap-carousel.js" rel="noopener" target="_blank">Paquet npm</a>
             </p>
           </div>
         </li>
         <li>
-          <div class="row__head"><svg width="64" height="64" data-sign="triangle"></svg><h3 class="row__title"><a href="https://corentingautier.dev/core-blocks-enhancer/">Core Blocks Enhancer</a></h3></div>
+          <div class="row__head" flex="center"><svg width="64" height="64" data-sign="triangle"></svg><h3 class="row__title"><a href="https://corentingautier.dev/core-blocks-enhancer/">Core Blocks Enhancer</a></h3></div>
           <div class="row__body">
-            <ul class="chips"><li>Extension WordPress</li><li>Open source</li></ul>
+            <ul class="chips" flex="wrap"><li>Extension WordPress</li><li>Open source</li></ul>
             <p>
               Des options d'accessibilité, de SEO et de performance ajoutées aux blocs natifs de
               Gutenberg : niveaux de titres, chargement différé, vidéos YouTube chargées au clic.
             </p>
-            <p class="links">
+            <p class="links" flex="wrap">
               <a href="https://github.com/corentin-gautier/core-blocks-enhancer" rel="me noopener" target="_blank">Code source</a>
             </p>
           </div>
         </li>
         <li>
-          <div class="row__head"><svg width="64" height="64" data-sign="diamond"></svg><h3 class="row__title"><a href="https://corentingautier.dev/no-thanks/">No Thanks</a></h3></div>
+          <div class="row__head" flex="center"><svg width="64" height="64" data-sign="diamond"></svg><h3 class="row__title"><a href="https://corentingautier.dev/no-thanks/">No Thanks</a></h3></div>
           <div class="row__body">
-            <ul class="chips"><li>Consentement</li><li>3&nbsp;kB</li><li>Open source</li></ul>
+            <ul class="chips" flex="wrap"><li>Consentement</li><li>3&nbsp;kB</li><li>Open source</li></ul>
             <p>
               Un bandeau cookies sans dépendance et sans cookie, jusqu'à 60 fois plus léger
               que les solutions courantes. Do Not Track et Global Privacy Control valent refus.
               Pour tout site, ou en extension WordPress.
             </p>
-            <p class="links">
+            <p class="links" flex="wrap">
               <a href="https://github.com/corentin-gautier/no-thanks" rel="me noopener" target="_blank">Code source</a>
               <a href="https://www.npmjs.com/package/no-thanks.js" rel="noopener" target="_blank">Paquet npm</a>
             </p>
@@ -461,7 +461,7 @@
 
       <ol class="rows">
         <li>
-          <div class="row__head"><p class="row__year" accent aria-hidden="true">2024</p></div>
+          <div class="row__head" flex="center"><p class="row__year" accent aria-hidden="true">2024</p></div>
           <div class="row__body">
             <h3 class="row__role">UI designer &amp; développeur front-end, <span>EasyNode</span></h3>
             <p class="row__dates"><time datetime="2024-11">nov. 2024</time> – <time datetime="2026-02">févr. 2026</time></p>
@@ -474,7 +474,7 @@
           </div>
         </li>
         <li>
-          <div class="row__head"><p class="row__year" accent aria-hidden="true">2015</p></div>
+          <div class="row__head" flex="center"><p class="row__year" accent aria-hidden="true">2015</p></div>
           <div class="row__body">
             <h3 class="row__role">Développeur front-end, UI designer &amp; expert technique, <span>Conserto</span></h3>
             <p class="row__dates"><time datetime="2015-07">juil. 2015</time> – <time datetime="2024-09">sept. 2024</time></p>
@@ -485,7 +485,7 @@
           </div>
         </li>
         <li>
-          <div class="row__head"><p class="row__year" accent aria-hidden="true">2012</p></div>
+          <div class="row__head" flex="center"><p class="row__year" accent aria-hidden="true">2012</p></div>
           <div class="row__body">
             <h3 class="row__role">Développeur front-end, <span>Raccourci</span></h3>
             <p class="row__dates"><time datetime="2012-06">juin 2012</time> – <time datetime="2015-07">juil. 2015</time></p>
@@ -510,7 +510,7 @@
         </p>
       </div>
       <a class="contact__big" display href="mailto:contact@corentingautier.pro">Écrivez-moi<br>par email</a>
-      <ul class="contact__links">
+      <ul class="contact__links" flex="wrap">
         <li><a href="mailto:contact@corentingautier.pro">contact@corentingautier.pro</a></li>
         <li><a href="https://github.com/corentin-gautier" rel="me noopener" target="_blank">GitHub</a></li>
         <li><a href="https://dribbble.com/Median" rel="me noopener" target="_blank">Dribbble</a></li>

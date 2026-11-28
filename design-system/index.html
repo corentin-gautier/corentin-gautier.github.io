@@ -28,7 +28,7 @@
   <a class="skip-link" href="#content">Skip to content</a>
 
   <header class="site-header" grid="band">
-    <a class="wordmark" href="/">
+    <a class="wordmark" flex="inline center" href="/">
       <span class="wordmark__mark" aria-hidden="true">
         <svg viewBox="0 0 64 64" width="28" height="28">
           <path d="M16 48V36a20 20 0 0 1 20-20h12v12a20 20 0 0 1-20 20zl18-18" fill="none" stroke="currentColor" stroke-width="5"/>
@@ -38,7 +38,7 @@
       <span>Design system</span>
     </a>
     <nav aria-label="Sections">
-      <ul class="nav">
+      <ul class="nav" flex>
         <li><a href="#tokens">Tokens</a></li>
         <li><a href="#type">Type</a></li>
         <li><a href="#components">Components</a></li>
@@ -111,15 +111,15 @@
 
       <ul class="rows">
         <li>
-          <div class="row__head"><svg data-sign="leaf"></svg><h3 class="row__title">.rows</h3></div>
+          <div class="row__head" flex="center"><svg data-sign="leaf"></svg><h3 class="row__title">.rows</h3></div>
           <div class="row__body">
-            <ul class="chips"><li>Sign</li><li>Title</li><li>Chips</li><li>Text</li></ul>
+            <ul class="chips" flex="wrap"><li>Sign</li><li>Title</li><li>Chips</li><li>Text</li></ul>
             <p>A sign and a title on the left, keywords and text on the right. Services, tools, a career.</p>
-            <p class="links"><a href="#components">A link</a><a href="#components">Another</a></p>
+            <p class="links" flex="wrap"><a href="#components">A link</a><a href="#components">Another</a></p>
           </div>
         </li>
         <li>
-          <div class="row__head"><p class="row__year">2026</p></div>
+          <div class="row__head" flex="center"><p class="row__year">2026</p></div>
           <div class="row__body"><p>.row__year takes the title's place.</p></div>
         </li>
       </ul>
@@ -135,28 +135,28 @@
       <ul class="cards" style="margin-top:4rem">
         <li class="card">
           <div class="card__media frame"><svg class="demo-waves" data-waves></svg></div>
-          <ul class="chips"><li>Card</li><li>Two by two</li></ul>
+          <ul class="chips" flex="wrap"><li>Card</li><li>Two by two</li></ul>
           <h3 class="card__title">.cards</h3>
           <p>A picture, keywords, a title, a line of text and links. Two per row from tablets on.</p>
-          <p class="links"><a href="#components">Open</a></p>
+          <p class="links" flex="wrap"><a href="#components">Open</a></p>
         </li>
         <li class="card">
           <div class="card__media frame"><svg class="demo-rings" data-rings></svg></div>
-          <ul class="chips"><li>Frame</li></ul>
+          <ul class="chips" flex="wrap"><li>Frame</li></ul>
           <h3 class="card__title">.frame</h3>
           <p>A thin border on the band colour, for screenshots and drawings.</p>
         </li>
       </ul>
 
       <div class="split" style="margin-top:4rem">
-        <ul class="facts">
+        <ul class="facts" flex="wrap">
           <li><span tag>size</span><strong>4 kB</strong></li>
           <li><span tag>deps</span><strong>0</strong></li>
           <li><span tag>since</span><strong>2019</strong></li>
         </ul>
         <div class="actions">
-          <a class="button" href="#use">.button</a>
-          <a class="button button--ghost" href="#use">.button--ghost</a>
+          <a class="button" flex="inline center" href="#use">.button</a>
+          <a class="button button--ghost" flex="inline center" href="#use">.button--ghost</a>
           <a class="cta" href="#use">.cta →</a>
         </div>
       </div>

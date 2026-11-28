@@ -3,8 +3,6 @@
 /* Live page weight, in the header */
 .meter {
   position: relative;
-  display: inline-flex;
-  align-items: center;
   gap: 0.5rem;
   font: 0.8125rem var(--mono);
 }
@@ -336,8 +334,6 @@
 
 .contact__links {
   position: relative;
-  display: flex;
-  flex-wrap: wrap;
   gap: 0.5rem 1.75rem;
   margin-top: 2.5rem;
   font-weight: 600;

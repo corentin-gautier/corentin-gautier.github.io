@@ -41,10 +41,11 @@ The build minifies them into `dist/design-system/`; `tools/` is not published.
 
 ## Utilities and components
 
-Utilities are attributes, components are classes, so the markup stays short: `<section class="tools" grid="band" section band>`, `<p muted small>`, `<span accent>`.
+Utilities are attributes, components are classes, so the markup stays short: `<section class="tools" grid="band" section band>`, `<ul class="chips" flex="wrap">`, `<p muted small>`, `<span accent>`. Above all for the layout CSS repeated across components (flex, wrap, alignment).
 
 | Attribute | Effect |
 | --- | --- |
+| `flex`, `flex="inline wrap center column"` | flex layout, tokens combined; the `gap` stays in the component's class |
 | `grid`, `grid="band"` | 12-column grid capped at `--page`; `band` runs full width |
 | `section` | section padding |
 | `band` | one tone lighter background |

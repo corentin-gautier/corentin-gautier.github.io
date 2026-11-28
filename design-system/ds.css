@@ -253,6 +253,27 @@
   }
 
   /* Utilities are attributes, components are classes: <p muted small>, <span accent>, <section grid section> */
+  /* Flex layout, the one CSS repeated everywhere: flex="inline wrap center column", the gap stays in the class */
+  [flex] {
+    display: flex;
+  }
+
+  [flex~="inline"] {
+    display: inline-flex;
+  }
+
+  [flex~="wrap"] {
+    flex-wrap: wrap;
+  }
+
+  [flex~="column"] {
+    flex-direction: column;
+  }
+
+  [flex~="center"] {
+    align-items: center;
+  }
+
   [accent] {
     color: var(--accent);
   }
@@ -287,8 +308,6 @@
 
   /* Keywords: framed, set apart from running text */
   .chips {
-    display: flex;
-    flex-wrap: wrap;
     gap: 0.375rem;
   }
 
@@ -316,8 +335,6 @@
   }
 
   .button {
-    display: inline-flex;
-    align-items: center;
     gap: 0.5rem;
     padding: 0.7rem 1.1rem;
     border: 1px solid var(--accent);
@@ -346,8 +363,6 @@
   }
 
   .links {
-    display: flex;
-    flex-wrap: wrap;
     gap: 0.25rem 1.25rem;
     font-size: var(--t-small);
     font-weight: 600;
@@ -368,8 +383,6 @@
 
   .wordmark {
     grid-column: 1 / 9;
-    display: inline-flex;
-    align-items: center;
     gap: 0.7rem;
     justify-self: start;
     font-weight: 650;
@@ -400,7 +413,6 @@
 
   /* On phones, one line that scrolls sideways keeps the header short */
   .nav {
-    display: flex;
     gap: 0.25rem 1.5rem;
     overflow-x: auto;
     font-size: var(--t-small);
@@ -445,8 +457,6 @@
   }
 
   .row__head {
-    display: flex;
-    align-items: center;
     gap: 1.5rem;
   }
 
@@ -572,8 +582,6 @@
   /* Facts: a mono label over a value */
 
   .facts {
-    display: flex;
-    flex-wrap: wrap;
     gap: 1rem 3.5rem;
   }
 
@@ -714,8 +722,6 @@
   }
 
   .support__lead {
-    display: flex;
-    align-items: center;
     gap: 1rem;
   }
 
