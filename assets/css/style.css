@@ -411,10 +411,18 @@
 }
 
 @media (max-width: 61.99rem) {
+  /* Phones: the waves leave the title alone, as a flat band under it */
   .hero__waves {
-    top: 5rem;
-    width: 90%;
-    opacity: 0.7;
+    position: static;
+    order: 1;
+    width: 100%;
+    aspect-ratio: 720 / 220;
+    margin-top: 1.5rem;
+  }
+
+  .hero__facts,
+  .hero__text {
+    order: 2;
   }
 
   .weight {
