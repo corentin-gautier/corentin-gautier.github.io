@@ -672,6 +672,12 @@
     height: 1.75rem;
   }
 
+  /* A band's own background already separates it: no rule right before or after one */
+  .band + :has(> .rule:only-child),
+  :has(> .rule:only-child):has(+ .band) {
+    display: none;
+  }
+
   /* Ko-fi: one band right after the hero, a cup and a serif title left, the text and a button on the column 7 axis */
   .support {
     align-items: center;
