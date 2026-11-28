@@ -4,7 +4,7 @@ title: "Design system"
 type: guide
 ---
 
-The shared look of every site on corentingautier.dev (portfolio, tool sites, Backlog Hub, macOS Start Menu) and of the stream overlay. Lives in `design-system/`, published at `https://corentingautier.dev/design-system/`, with a demo page there (`design-system/index.html`).
+The shared look of the portfolio, the tool sites (Snap Carousel, No Thanks, Core Blocks Enhancer, Restyle for Twitch) and the stream overlay. Backlog Hub and macOS Start Menu keep their own design: they are apps, not web tools. Lives in `design-system/`, published at `https://corentingautier.dev/design-system/`, with a demo page there (`design-system/index.html`).
 
 ## Files
 
