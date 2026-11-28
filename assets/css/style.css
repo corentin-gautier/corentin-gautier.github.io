@@ -326,10 +326,12 @@
   position: relative;
   display: block;
   text-decoration: none;
+  color: var(--accent);
+  text-underline-offset: 4px;
 }
 
 .contact__big:hover {
-  color: var(--accent);
+  text-decoration: underline;
 }
 
 .contact__links {
