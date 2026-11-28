@@ -63,16 +63,6 @@
   padding-top: clamp(3rem, calc(6.7 * var(--vw)), 6rem);
 }
 
-/* Stacked waves behind the title */
-.hero__waves {
-  position: absolute;
-  top: 2.5rem;
-  right: 0;
-  width: min(54%, 45rem);
-  height: auto;
-  aspect-ratio: 720 / 500;
-}
-
 .hero__kicker {
   position: relative;
   display: block;
@@ -411,20 +401,6 @@
 }
 
 @media (max-width: 61.99rem) {
-  /* Phones: the waves leave the title alone, as a flat band under it */
-  .hero__waves {
-    position: static;
-    order: 1;
-    width: 100%;
-    aspect-ratio: 720 / 220;
-    margin-top: 1.5rem;
-  }
-
-  .hero__facts,
-  .hero__text {
-    order: 2;
-  }
-
   .weight {
     width: 82%;
     margin-bottom: 2.5rem;

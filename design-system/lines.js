@@ -1,6 +1,6 @@
 // Line drawings of the design system, computed in the page rather than downloaded.
 // Mark an empty <svg> and load this module; it draws on import, and draw(root) redraws inside a new subtree.
-//   <svg class="lines" data-waves></svg>        stacked waves, one in the accent (a hero's background)
+//   <svg class="lines" data-waves></svg>        a hero's background: stacked waves, or a theme (noise, cookie, blocks, slides)
 //   <svg class="lines rule" data-rule></svg>    a wave that settles into a straight line (between sections)
 //   <svg class="lines" data-rings></svg>        concentric arcs from the bottom edge, one in the accent
 //   <svg class="lines" data-sign="leaf"></svg>  a small sign: rings rippling outward around a shape
@@ -12,11 +12,11 @@ const NS = 'http://www.w3.org/2000/svg';
 const steps = (from, to, step) => Array.from({ length: Math.floor((to - from) / step) + 1 }, (_, i) => from + i * step);
 const line = (points) => points.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join('');
 
-const path = (svg, d, { hi = false, width = 1, opacity = 1 } = {}) => {
+const path = (svg, d, { hi = false, width = 1, opacity = 1, solid = false } = {}) => {
   const el = document.createElementNS(NS, 'path');
   el.setAttribute('d', d);
   el.setAttribute('stroke-width', width);
-  if (hi) el.setAttribute('class', 'hi');
+  if (hi || solid) el.setAttribute('class', [hi && 'hi', solid && 'solid'].filter(Boolean).join(' '));
   else if (opacity < 1) el.setAttribute('stroke-opacity', opacity.toFixed(2));
   svg.append(el);
 };
@@ -29,17 +29,88 @@ const frame = (svg, w, h, fit = 'none') => {
   svg.replaceChildren();
 };
 
-function waves(svg) {
-  const w = 720, h = 500, n = 36, hi = 14;
-  frame(svg, w, h);
-  for (let k = 0; k < n; k++) {
-    const m = k / n, y0 = h * 0.1 + m * h * 0.8;
-    path(svg, line(steps(0, w, 4).map((x) => {
-      const t = x / w;
-      const v = (Math.sin(t * Math.PI * 2 + 1 + m * 2) * 0.8 + Math.sin(t * Math.PI * 5 + m * 4) * 0.35 * m + Math.sin(t * Math.PI * 11) * 0.1) * Math.sin(t * Math.PI) ** 0.7;
-      return [x, y0 - v * h * 0.08];
-    })), k === hi ? { hi: true, width: 3 } : { opacity: 0.08 + 0.06 * (1 - m) });
-  }
+// Hero drawings, 720 × 500: one family (fine strokes, one line in the accent), one theme per site.
+// data-waves (or data-waves="waves"): calm stacked waves (the portfolio); "noise", "cookie", "blocks", "slides" for the tool sites.
+const HEROES = {
+  // Stacked waves
+  waves(svg) {
+    const w = 720, h = 500, n = 36, hi = 14;
+    for (let k = 0; k < n; k++) {
+      const m = k / n, y0 = h * 0.1 + m * h * 0.8;
+      path(svg, line(steps(0, w, 4).map((x) => {
+        const t = x / w;
+        const v = (Math.sin(t * Math.PI * 2 + 1 + m * 2) * 0.8 + Math.sin(t * Math.PI * 5 + m * 4) * 0.35 * m + Math.sin(t * Math.PI * 11) * 0.1) * Math.sin(t * Math.PI) ** 0.7;
+        return [x, y0 - v * h * 0.08];
+      })), k === hi ? { hi: true, width: 3 } : { opacity: 0.08 + 0.06 * (1 - m) });
+    }
+  },
+
+  // Noise turned down: restless on the left, settling into calm lines on the right
+  noise(svg) {
+    const w = 720, h = 500, n = 26, hi = 11;
+    for (let k = 0; k < n; k++) {
+      const m = k / n, y0 = h * 0.12 + m * h * 0.76;
+      path(svg, line(steps(0, w, 4).map((x) => {
+        const t = x / w, loud = (1 - t) ** 2.6;
+        const jag = Math.sin(x * 0.31 + k * 7.1) * 0.6 + Math.sin(x * 0.13 - k * 3.7) * 0.4;
+        return [x, y0 - (jag * loud * 0.045 + Math.sin(t * Math.PI * 2 + m * 3) * 0.01) * h];
+      })), k === hi ? { hi: true, width: 3 } : { opacity: 0.07 + 0.06 * (1 - m) });
+    }
+  },
+
+  // A bitten cookie, drawn as concentric outlines, a few chips inside
+  cookie(svg) {
+    const cx = 380, cy = 250, n = 14, hi = 3;
+    const bite = (t) => { const d = Math.atan2(Math.sin(t + 0.75), Math.cos(t + 0.75)); return Math.max(0, 1 - (d / 0.5) ** 2) ** 0.7; };
+    for (let k = 0; k < n; k++) {
+      const m = k / (n - 1), r = 80 + k * 10;
+      path(svg, line(steps(0, Math.PI * 2, Math.PI / 120).map((t) => {
+        const rr = r * (1 + 0.02 * Math.sin(9 * t + k * 0.4) + 0.012 * Math.sin(23 * t)) * (1 - bite(t) * 0.4);
+        return [cx + Math.cos(t) * rr, cy + Math.sin(t) * rr];
+      })) + 'Z', k === hi ? { hi: true, width: 3 } : { opacity: k < hi ? 0.35 : 0.06 + 0.2 * (1 - m) });
+    }
+    [[-28, 10, 9], [18, 26, 8], [-6, -30, 7], [30, -6, 6], [-40, -14, 5]].forEach(([dx, dy, r], i) =>
+      path(svg, line(steps(0, Math.PI * 2, Math.PI / 10).map((t) => [cx + dx + Math.cos(t) * r * (1 + 0.2 * Math.sin(3 * t + i)), cy + dy + Math.sin(t) * r])) + 'Z', { opacity: 0.55 }));
+  },
+
+  // Isometric blocks stacked in a small pyramid, faces filled so they hide what is behind, one in the accent
+  blocks(svg) {
+    const s = 50, ox = 360, oy = 235;
+    const iso = (x, y, z) => [ox + (x - y) * s * 0.866, oy + (x + y) * s * 0.5 - z * s];
+    const face = (pts, o) => path(svg, line([...pts, pts[0]]) + 'Z', o);
+    const cube = (x, y, z, hi) => {
+      const P = (a, b, c) => iso(x + a, y + b, z + c);
+      const o = hi ? { hi: true, width: 2.5, solid: true } : { opacity: 0.55, solid: true };
+      face([P(0, 1, 0), P(1, 1, 0), P(1, 1, 1), P(0, 1, 1)], o);
+      face([P(1, 0, 0), P(1, 1, 0), P(1, 1, 1), P(1, 0, 1)], o);
+      face([P(0, 0, 1), P(1, 0, 1), P(1, 1, 1), P(0, 1, 1)], o);
+    };
+    for (let i = 0; i <= 4; i++) { path(svg, line([iso(i, 0, 0), iso(i, 4, 0)]), { opacity: 0.1 }); path(svg, line([iso(0, i, 0), iso(4, i, 0)]), { opacity: 0.1 }); }
+    const cells = [];
+    for (let x = 0; x < 4; x++) for (let y = 0; y < 4; y++) for (let z = 0; z < 3 - Math.max(x, y) + (x === 0 && y === 0 ? 1 : 0); z++) cells.push([x, y, z]);
+    cells.sort((a, b) => (a[0] + a[1] + a[2]) - (b[0] + b[1] + b[2]) || a[2] - b[2]).forEach(([x, y, z]) => cube(x, y, z, x === 1 && y === 0 && z === 1));
+  },
+
+  // A row of slides receding on both sides, the snapped one in the accent, its dots below
+  slides(svg) {
+    const cx = 360, cy = 230;
+    const rect = (x, y, w, h, r) => `M${x + r} ${y}H${x + w - r}Q${x + w} ${y} ${x + w} ${y + r}V${y + h - r}Q${x + w} ${y + h} ${x + w - r} ${y + h}H${x + r}Q${x} ${y + h} ${x} ${y + h - r}V${y + r}Q${x} ${y} ${x + r} ${y}Z`;
+    for (let i = -4; i <= 4; i++) {
+      const sc = 1 / (1 + Math.abs(i) * 0.32), w = 190 * sc, h = 250 * sc;
+      const x = cx + Math.sign(i) * (Math.abs(i) * 0 + [0, 160, 262, 330, 378][Math.abs(i)]) - w / 2;
+      const o = i === 0 ? { hi: true, width: 2.5 } : { opacity: 0.4 * sc };
+      path(svg, rect(x, cy - h / 2, w, h, 10 * sc), o);
+      // a few lines of content in each slide
+      [0.62, 0.72, 0.8].forEach((f, j) => path(svg, line([[x + w * 0.14, cy - h / 2 + h * f], [x + w * (j === 2 ? 0.55 : 0.86), cy - h / 2 + h * f]]), i === 0 ? { opacity: 0.6 } : { opacity: 0.22 * sc }));
+      path(svg, rect(x + w * 0.14, cy - h / 2 + h * 0.12, w * 0.72, h * 0.4, 4 * sc), i === 0 ? { opacity: 0.6 } : { opacity: 0.2 * sc });
+    }
+    for (let i = -3; i <= 3; i++) path(svg, `M${cx + i * 22 - 5} 420a5 5 0 1 0 10 0a5 5 0 1 0 -10 0`, i === 0 ? { hi: true, width: 2 } : { opacity: 0.45 });
+  },
+};
+
+function hero(svg) {
+  frame(svg, 720, 500, svg.dataset.waves && svg.dataset.waves !== 'waves' ? 'xMidYMid meet' : 'none');
+  (HEROES[svg.dataset.waves] || HEROES.waves)(svg);
 }
 
 function rule(svg) {
@@ -94,7 +165,7 @@ async function sign(svg, seed) {
 }
 
 export function draw(root = document) {
-  root.querySelectorAll('svg[data-waves]').forEach(waves);
+  root.querySelectorAll('svg[data-waves]').forEach(hero);
   root.querySelectorAll('svg[data-rule]').forEach(rule);
   root.querySelectorAll('svg[data-rings]').forEach(rings);
   root.querySelectorAll('svg[data-sign]').forEach((svg, i) => sign(svg, i + 1));

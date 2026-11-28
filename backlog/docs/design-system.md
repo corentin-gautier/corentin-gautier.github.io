@@ -34,6 +34,7 @@ The build minifies them into `dist/design-system/`; `tools/` is not published.
 - One 12-column `.grid`, content capped at `--page` (84rem); `.grid--band` for a full-width background.
 - Secondary content sits on the column 7 axis: menu, section intros, row texts, the second card.
 - `.sec-head`, `.rows`, `.cards`, `.split` reuse the parent grid's columns (subgrid).
+- Titles (`h1`) in one typeface, the sans; the marked word is the only emphasis. The serif is for section titles.
 - Five type sizes (`--t-display`, `--t-title`, `--t-card`, `--t-body`, `--t-small`) plus 12 px mono (`.tag`). Section titles in the serif italic.
 - Keywords are `.chips` (framed mono capitals), never plain mono text.
 - One accent element per drawing; the marked word `.mark` (lime, in a thin lime frame like a design-tool selection) for one word per page at most.
@@ -44,4 +45,4 @@ The build minifies them into `dist/design-system/`; `tools/` is not published.
 
 ## Line art
 
-`data-waves` (hero background; kept for the portfolio, the other sites go without), `data-rule` (section separator, add `class="rule"`), `data-rings` (arcs from the bottom edge), `data-sign="…"` (64 px sign: design, wordpress, hexagon, phone, leaf, sun, ripple, triangle, diamond).
+`data-waves` (a hero's drawing, `class="hero__waves"`, placed right after the `h1`: stacked waves for the portfolio, `data-waves="noise"` Restyle for Twitch, `"cookie"` No Thanks, `"blocks"` Core Blocks Enhancer, `"slides"` Snap Carousel; behind the title on the right on desktop, a band under it on phones), `data-rule` (section separator, add `class="rule"`), `data-rings` (arcs from the bottom edge), `data-sign="…"` (64 px sign: design, wordpress, hexagon, phone, leaf, sun, ripple, triangle, diamond).

@@ -668,6 +668,31 @@
     stroke: var(--accent);
   }
 
+  /* A drawn surface that hides the lines behind it */
+  .lines .solid {
+    fill: var(--bg);
+  }
+
+  /* A hero's drawing (lines.js data-waves): behind the title on the right, a band under the title on phones */
+  .hero__waves {
+    position: absolute;
+    top: 2.5rem;
+    inset-inline-end: 0;
+    width: min(54%, 45rem);
+    height: auto;
+    aspect-ratio: 720 / 500;
+  }
+
+  .hero:has(> .hero__waves) {
+    position: relative;
+  }
+
+  /* The text stays over the drawing, whatever their order in the page */
+  .hero:has(> .hero__waves) > :not(.hero__waves) {
+    position: relative;
+    z-index: 1;
+  }
+
   /* A wave that settles into a straight line, between sections */
   .rule {
     width: 100%;
@@ -821,6 +846,18 @@
 
   /* Phones and tablets */
   @media (max-width: 61.99rem) {
+    /* The hero's drawing leaves the title alone: a band right under it (the svg comes after the h1) */
+    .hero__waves {
+      position: static;
+      width: 100%;
+      aspect-ratio: 720 / 220;
+      margin-top: 1.5rem;
+    }
+
+    .hero__waves:not([data-waves=""], [data-waves="waves"]) {
+      aspect-ratio: 720 / 380;
+    }
+
     /* The nav line fades out on the right, so it reads as scrollable */
     .site-header nav {
       margin-right: calc(var(--gutter) * -1);
