@@ -242,13 +242,6 @@
   margin-top: clamp(3rem, calc(5.5 * var(--vw)), 5rem);
 }
 
-/* Career: the portrait at the end of the section head */
-.career__portrait {
-  width: 5rem;
-  justify-self: end;
-  border: 1px solid var(--line);
-}
-
 .row__role {
   font-size: var(--t-body);
   font-weight: 650;
@@ -334,10 +327,6 @@
     grid-column: 7 / -1;
   }
 
-  .career__portrait {
-    grid-column: 12;
-  }
-
   .legal__title {
     grid-column: 1 / 6;
     grid-row: 1 / span 5;
@@ -354,11 +343,6 @@
   .weight {
     width: 82%;
     margin-bottom: 2.5rem;
-  }
-
-  .career__portrait {
-    justify-self: start;
-    margin-top: 0.5rem;
   }
 
   /* The header counter already says it is measured live */
