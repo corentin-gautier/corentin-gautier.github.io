@@ -8,9 +8,10 @@ import { REDIRECTS, redirectPage } from './redirects.mjs';
 export const ROOT = fileURLToPath(new URL('..', import.meta.url));
 export const DIST = `${ROOT}dist/`;
 
-const COPIED = ['assets', 'favicon.svg', 'robots.txt', 'sitemap.xml', 'sitemap-main.xml', '.nojekyll'];
+const COPIED = ['assets', 'design-system', 'favicon.svg', 'robots.txt', 'sitemap.xml', 'sitemap-main.xml', '.nojekyll'];
 const PAGES = ['index.html', '404.html', 'mentions-legales.html'];
-const STYLES = ['assets/css/style.css'];
+const STYLES = ['assets/css/style.css', 'design-system/ds.css'];
+const SCRIPTS = ['design-system/lines.js', 'design-system/sign-wordpress.js'];
 
 const minifyJsonLd = (html) =>
   html.replace(
@@ -21,7 +22,9 @@ const minifyJsonLd = (html) =>
 export async function build() {
   await rm(DIST, { recursive: true, force: true });
   await mkdir(DIST);
-  await Promise.all(COPIED.map((path) => cp(ROOT + path, DIST + path, { recursive: true })));
+  // The design system's generators stay in the repo, only what pages load is published
+  const published = (src) => !src.includes('/design-system/tools');
+  await Promise.all(COPIED.map((path) => cp(ROOT + path, DIST + path, { recursive: true, filter: published })));
 
   for (const page of PAGES) {
     const html = await readFile(ROOT + page, 'utf8');
@@ -39,6 +42,12 @@ export async function build() {
     const css = await readFile(ROOT + style, 'utf8');
     const { code } = await transform(css, { loader: 'css', minify: true });
     await writeFile(DIST + style, code);
+  }
+
+  for (const script of SCRIPTS) {
+    const js = await readFile(ROOT + script, 'utf8');
+    const { code } = await transform(js, { loader: 'js', format: 'esm', minify: true });
+    await writeFile(DIST + script, code);
   }
 
   for (const [from, to] of Object.entries(REDIRECTS)) {

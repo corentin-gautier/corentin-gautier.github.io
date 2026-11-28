@@ -15,19 +15,19 @@ Freelance web designer and front-end developer in Bordeaux, since 2012. Audience
 | `404.html` | Not found |
 
 - One stylesheet: `assets/css/style.css`. Images in `assets/img/`, each in AVIF and JPEG.
-- Inline module script in `index.html`: the page-weight meter and the lightbox of the work images.
-- SEO: canonical URL, Open Graph, JSON-LD graph (WebSite, ProfilePage, Person with offers and skills).
+- Inline module script in `index.html`: the page-weight meter, the lightbox of the work images, and the decorative SVG lines (hero waves, section rules, contact rings, row signs) drawn at load rather than downloaded. The WordPress sign's rings are precomputed offsets of the official W, inlined.
+- Design: dark only. One 12-column grid with a secondary axis at column 7 (menu, section intros, row texts, second card). Five type sizes as tokens (`--t-display`, `--t-title`, `--t-card`, `--t-body`, `--t-small`) plus 12 px mono for tags. Services, tools and career share one row pattern (`.rows`, sign + title left, keywords + text right), built on subgrid.
+- SEO: canonical URL, Open Graph, JSON-LD graph (WebSite, ProfilePage, Person with offers and skills, ProfessionalService with the area served). The H1 opens on a small line naming Bordeaux and WordPress.
 
 ## Sections of the home page
 
 | Anchor | Section |
 | --- | --- |
 | (hero) | Title, Bordeaux or remote, since 2012, availability, call to contact |
-| `#services` | Custom WordPress sites, web design and identity, front-end reinforcement, eco-design audits |
+| `#services` | Web design and identity, custom WordPress sites, front-end reinforcement, hybrid mobile apps, eco-design audits |
 | `#eco-conception` | Why a light site, four principles, this page's measured weight |
-| `#design` | Selected work: EasyNode, Nouvelles Renaissances, Jack In The Box, ADEME management UI |
-| `#code` | Own tools: the Forge, Snap Carousel, Core Blocks Enhancer, No Thanks; side projects: Cassonade, Restyle for Twitch, macOS Start Menu |
-| `#methode` | Four steps: talk, proposal, mockups then development, launch and follow-up |
+| `#design` | Selected work: EasyNode, Nouvelles Renaissances, ADEME management UI |
+| `#code` | Own tools: the Forge, Snap Carousel, Core Blocks Enhancer, No Thanks; side projects: Backlog Hub, macOS Start Menu, Cassonade, Restyle for Twitch, Twitch Lite |
 | `#parcours` | Career since 2012 |
 | `#contact` | Contact band |
 

@@ -10,6 +10,7 @@ Corentin Gautier's personal site, corentingautier.dev: a one-page freelance port
 
 - [The site](/documentation/2/the-site): pages, sections, what each one says
 - [Eco-design](/documentation/3/eco-design): the rules the site follows, the live page-weight meter
+- [Design system](/documentation/6/design-system): the shared CSS and line art of every site and the stream overlay
 - [Build and deploy](/documentation/4/build-and-deploy): local server, build, GitHub Pages, redirects, sitemaps
 
 ## The stream

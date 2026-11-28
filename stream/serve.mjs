@@ -11,6 +11,8 @@ import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const DIR = fileURLToPath(new URL('.', import.meta.url));
+// The shared design system sits beside stream/ and is served at /design-system/, as on the site
+const DS = fileURLToPath(new URL('../design-system/', import.meta.url));
 const PORT = Number(process.env.PORT) || 4174;
 const withObs = !process.argv.includes('--no-obs');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png' };
@@ -30,8 +32,10 @@ const server = createServer(async (request, response) => {
     return;
   }
 
-  const path = join(DIR, normalize(decodeURIComponent(pathname === '/' ? '/studio.html' : pathname)));
-  const info = path.startsWith(DIR) ? await stat(path).catch(() => null) : null;
+  const wanted = normalize(decodeURIComponent(pathname === '/' ? '/studio.html' : pathname));
+  const [root, rest] = wanted.startsWith('/design-system/') ? [DS, wanted.slice('/design-system'.length)] : [DIR, wanted];
+  const path = join(root, rest);
+  const info = path.startsWith(root) ? await stat(path).catch(() => null) : null;
   if (!info?.isFile()) {
     response.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
     response.end('Not found');

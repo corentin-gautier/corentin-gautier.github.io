@@ -1,0 +1,47 @@
+---
+id: doc-6
+title: "Design system"
+type: guide
+---
+
+The shared look of every site on corentingautier.dev (portfolio, tool sites, Backlog Hub, macOS Start Menu) and of the stream overlay. Lives in `design-system/`, published at `https://corentingautier.dev/design-system/`, with a demo page there (`design-system/index.html`).
+
+## Files
+
+| File | What |
+| --- | --- |
+| `ds.css` | Tokens, base, grid and components, in cascade layers `ds.tokens`, `ds.base`, `ds.components` |
+| `lines.js` | ES module that draws the line art into empty SVGs on import; `draw(root)` redraws a subtree |
+| `sign-wordpress.js` | The official WordPress W and its offsets, loaded by `lines.js` only when a page shows that sign |
+| `tools/sign-wordpress.py` | Rebuilds `sign-wordpress.js` (usage in its header) |
+
+The build minifies them into `dist/design-system/`; `tools/` is not published.
+
+## Use
+
+```html
+<link rel="stylesheet" href="https://corentingautier.dev/design-system/ds.css">
+<link rel="stylesheet" href="site.css">
+<script type="module" src="https://corentingautier.dev/design-system/lines.js"></script>
+```
+
+- A site's own CSS is unlayered, so it beats the system without specificity: override tokens on `:root`, restyle any component.
+- Same origin for every site: the files are cached once.
+- Dark only. Fonts are the system's: nothing downloaded.
+
+## Rules
+
+- One 12-column `.grid`, content capped at `--page` (84rem); `.grid--band` for a full-width background.
+- Secondary content sits on the column 7 axis: menu, section intros, row texts, the second card.
+- `.sec-head`, `.rows`, `.cards`, `.split` reuse the parent grid's columns (subgrid).
+- Five type sizes (`--t-display`, `--t-title`, `--t-card`, `--t-body`, `--t-small`) plus 12 px mono (`.tag`). Section titles in the serif italic.
+- Keywords are `.chips` (framed mono capitals), never plain mono text.
+- One accent element per drawing; the marker `.mark` for one word per page at most.
+
+## Components
+
+`.site-header` (`.wordmark`, `.nav`, `.site-header__end`), `.section`, `.band`, `.sec-head`, `.display`, `.title`, `.section-title`, `.subtitle`, `.voice-design`, `.voice-code`, `.tag`, `.mark`, `.chips`, `.cta`, `.button` (`--ghost`), `.links`, `.rows` (`.row__head`, `.row__title`, `--accent`, `.row__body`, `.row__year`), `.cards` (`.card__media`, `.card__title`), `.list`, `.facts`, `.split`, `.prose`, `.frame`, `.rule`, `.site-footer`, `.skip-link`, `.visually-hidden`.
+
+## Line art
+
+`data-waves` (hero background), `data-rule` (section separator, add `class="rule"`), `data-rings` (arcs from the bottom edge), `data-sign="…"` (64 px sign: design, wordpress, hexagon, phone, leaf, sun, ripple, triangle, diamond).

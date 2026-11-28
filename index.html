@@ -11,9 +11,8 @@
   <link rel="canonical" href="https://corentingautier.dev/">
   <meta name="geo.region" content="FR-NAQ">
   <meta name="geo.placename" content="Bordeaux">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f4f3ee" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0e0f0c" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#111110">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
@@ -32,6 +31,7 @@
   <meta name="google-site-verification" content="ZzQ0D93tWYmlaJGBHx_q1Hk4xZMRt_zgjYe9ATnlUfM" />
 
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/design-system/ds.css">
   <link rel="stylesheet" href="/assets/css/style.css">
 
   <script type="application/ld+json">
@@ -74,9 +74,10 @@
         },
         "knowsLanguage": ["fr", "en"],
         "makesOffer": [
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Création de site WordPress sur mesure", "areaServed": "FR" } },
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Web design et identité visuelle", "areaServed": "FR" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Création de site WordPress sur mesure", "areaServed": "FR" } },
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Renfort en développement front-end", "areaServed": "FR" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Application mobile hybride iOS et Android", "areaServed": "FR" } },
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Audit d'éco-conception", "areaServed": "FR" } }
         ],
         "knowsAbout": [
@@ -85,6 +86,9 @@
           "Développement front-end",
           "WordPress",
           "React",
+          "Applications mobiles hybrides",
+          "Capacitor",
+          "Cordova",
           "HTML",
           "CSS",
           "JavaScript",
@@ -97,6 +101,27 @@
           "https://dribbble.com/Median",
           "https://www.linkedin.com/in/corentin-gautier-513b928a"
         ]
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://corentingautier.dev/#service",
+        "name": "Corentin Gautier — Web design et développement WordPress",
+        "url": "https://corentingautier.dev/",
+        "image": "https://corentingautier.dev/assets/img/og-image.jpg",
+        "email": "contact@corentingautier.pro",
+        "founder": { "@id": "https://corentingautier.dev/#corentin" },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Bordeaux",
+          "addressRegion": "Nouvelle-Aquitaine",
+          "addressCountry": "FR"
+        },
+        "areaServed": [
+          { "@type": "City", "name": "Bordeaux" },
+          { "@type": "AdministrativeArea", "name": "Gironde" },
+          { "@type": "Country", "name": "France" }
+        ],
+        "knowsLanguage": ["fr", "en"]
       }
     ]
   }
@@ -109,7 +134,7 @@
   <header class="site-header grid grid--band">
     <a class="wordmark" href="/" aria-label="Corentin Gautier, accueil">
       <span class="wordmark__mark" aria-hidden="true">
-        <svg viewBox="0 0 64 64" width="32" height="32">
+        <svg viewBox="0 0 64 64" width="28" height="28">
           <path d="M16 48V36a20 20 0 0 1 20-20h12v12a20 20 0 0 1-20 20zl18-18" fill="none" stroke="currentColor" stroke-width="5"/>
           <circle cx="35" cy="29" r="5" fill="currentColor"/>
         </svg>
@@ -125,9 +150,9 @@
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
-    <p class="meter" data-page-meter>
+    <p class="meter site-header__end" data-page-meter>
       <button class="meter__button" type="button" aria-describedby="meter-tip">
-        <span class="visually-hidden">Poids chargé par cette page :</span>
+        <span class="visually-hidden">Poids chargé par cette page :</span>
         <span data-page-weight>&lt; 300&nbsp;ko</span>
       </button>
       <span class="meter__tip" id="meter-tip" role="tooltip">
@@ -139,19 +164,20 @@
 
   <main id="contenu">
 
-    <section class="hero grid">
-      <h1 class="hero__title">
-        <span style="--i: 0">Web <span class="voice-design">designer</span></span>
-        <span style="--i: 14">&amp; <span class="voice-code">développeur</span></span>
-        <span style="--i: 0">front-end <span class="hero__break">freelance,</span></span>
-        <span style="--i: 32">pour un web</span>
-        <span style="--i: 50">plus <em>léger</em>.</span>
+    <section class="hero section grid">
+      <svg class="hero__waves" data-waves></svg>
+      <h1 class="hero__title display">
+        <small class="hero__kicker">Basé à Bordeaux · sites WordPress sur mesure</small>
+        <span>Web <span class="voice-design">designer</span></span>
+        <span>&amp; <span class="voice-code">développeur</span></span>
+        <span>front-end freelance,</span>
+        <span>pour un web plus <span class="mark">léger</span>.</span>
       </h1>
 
-      <ul class="hero__facts">
-        <li>Bordeaux, ou à distance</li>
-        <li>Depuis 2012</li>
-        <li>Disponible pour de nouveaux projets</li>
+      <ul class="hero__facts facts">
+        <li><span class="tag">lieu</span><strong>Bordeaux ou à distance</strong></li>
+        <li><span class="tag">depuis</span><strong>2012</strong></li>
+        <li><span class="tag">statut</span><strong>Disponible</strong></li>
       </ul>
 
       <div class="hero__text">
@@ -160,365 +186,334 @@
           Au moins on évite les problèmes de communication entre le développeur et le designer, enfin si j'ai bien
           dormi ...
         </p>
-        <p><a class="cta" href="#contact">Parler de votre projet</a></p>
+        <p><a class="cta" href="#contact">Parler de votre projet →</a></p>
       </div>
     </section>
 
-    <section id="services" class="services grid">
-      <h2 class="section-title">Ce que je fais pour vous</h2>
-      <p class="services__intro">
-        Pour des entreprises, des associations, des agences ou des startups : sites vitrines, éditoriaux,
-        boutiques en ligne, applications métier ou mobiles. Le design, le code, ou les deux.
-        <small>(tant que c'est pas du back ...)</small>
-      </p>
+    <div class="grid"><svg class="rule" data-rule></svg></div>
 
-      <ul class="services__list">
+    <section id="services" class="services section grid">
+      <div class="sec-head">
+        <h2 class="section-title">Ce que je fais pour vous</h2>
+        <p>
+          Pour des entreprises, des associations, des agences ou des startups : sites vitrines, éditoriaux,
+          boutiques en ligne, applications métier ou mobiles. Le design, le code, ou les deux.
+          <small>(tant que c'est pas du back ...)</small>
+        </p>
+      </div>
+
+      <ul class="rows">
         <li>
-          <h3>Sites WordPress sur mesure</h3>
-          <p>
-            De la maquette à la mise en ligne : thème sur mesure, blocs Gutenberg dédiés, WooCommerce.
-            Léger par défaut, et simple à mettre à jour par vos équipes.
-          </p>
+          <div class="row__head"><svg width="64" height="64" data-sign="design"></svg><h3 class="row__title">Web design &amp; identité</h3></div>
+          <div class="row__body">
+            <ul class="chips"><li>Maquettes</li><li>Design system</li><li>Logo</li><li>Charte graphique</li></ul>
+            <p>Des interfaces pensées pour vos contenus et pour les personnes qui les consultent.</p>
+          </div>
         </li>
         <li>
-          <h3>Web design &amp; identité</h3>
-          <p>
-            Maquettes, design system, logo et charte graphique. Des interfaces pensées
-            pour vos contenus et pour les personnes qui les consultent.
-          </p>
+          <div class="row__head"><svg width="64" height="64" data-sign="wordpress"></svg><h3 class="row__title">Sites WordPress sur mesure</h3></div>
+          <div class="row__body">
+            <ul class="chips"><li>Thème sur mesure</li><li>Blocs Gutenberg</li><li>WooCommerce</li></ul>
+            <p>De la maquette à la mise en ligne. Léger par défaut, et simple à mettre à jour par vos équipes.</p>
+          </div>
         </li>
         <li>
-          <h3>Renfort front-end</h3>
-          <p>
-            Pour une agence ou une équipe produit : intégration, HTML, CSS et JavaScript, Angular ou React.
-            Du code lisible, que votre équipe pourra reprendre.
-          </p>
+          <div class="row__head"><svg width="64" height="64" data-sign="hexagon"></svg><h3 class="row__title">Renfort front-end</h3></div>
+          <div class="row__body">
+            <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>React</li><li>Angular</li></ul>
+            <p>Pour une agence ou une équipe produit : intégration et développement. Du code lisible, que votre équipe pourra reprendre.</p>
+          </div>
         </li>
         <li>
-          <h3>Audits éco-conception</h3>
-          <p>
-            Un diagnostic chiffré de votre site existant (poids, performance, référencement)
-            et un plan d'actions priorisé, que je peux aussi mettre en œuvre.
-          </p>
+          <div class="row__head"><svg width="64" height="64" data-sign="phone"></svg><h3 class="row__title">Applis mobiles hybrides</h3></div>
+          <div class="row__body">
+            <ul class="chips"><li>iOS</li><li>Android</li><li>Capacitor</li><li>Cordova</li></ul>
+            <p>Une application iOS et Android à partir d'une seule base de code web, de la maquette de l'interface au développement.</p>
+          </div>
+        </li>
+        <li>
+          <div class="row__head"><svg width="64" height="64" data-sign="leaf"></svg><h3 class="row__title">Audits éco-conception</h3></div>
+          <div class="row__body">
+            <ul class="chips"><li>Poids</li><li>Performance</li><li>Référencement</li></ul>
+            <p>Un diagnostic chiffré de votre site existant et un plan d'actions priorisé, que je peux aussi mettre en œuvre.</p>
+          </div>
         </li>
       </ul>
     </section>
 
-    <section id="eco-conception" class="eco grid">
-      <figure class="weight">
-        <div class="weight__median">
-          <p class="weight__label">Page web médiane<br><strong>2,5&nbsp;Mo</strong></p>
-          <div class="weight__page" data-page-square style="width: 32%">
-            <p class="weight__label weight__label--page">Cette page<br><strong data-page-weight>&lt; 300&nbsp;ko</strong></p>
-          </div>
-        </div>
-        <figcaption>
-          Surfaces proportionnelles au poids téléchargé. Médiane mesurée par
-          <a href="https://httparchive.org/reports/page-weight" rel="noopener" target="_blank">HTTP Archive</a>.
-        </figcaption>
-      </figure>
-
-      <div class="eco__text">
-        <h2 class="section-title">Éco-conception : des sites sobres, donc rapides</h2>
-        <p class="eco__lead">
+    <section id="eco-conception" class="eco section grid">
+      <div class="sec-head">
+        <h2 class="section-title">Éco-conception : des sites sobres, donc rapides</h2>
+        <p>
           Un site éco-conçu ne charge que ce dont il a besoin. Il consomme moins d'énergie,
           s'affiche plus vite sur un téléphone ou un réseau lent, et se référence mieux.
           Et oui, on peut faire du beau et éco-conçu en même temps.
         </p>
-        <div class="eco__principles">
-          <p>
-            <strong>Le natif d'abord.</strong> HTML et CSS avant JavaScript, les fonctions du navigateur avant
-            une bibliothèque. Pas de dépendance ajoutée par habitude.
-          </p>
-          <p>
-            <strong>Ne charger que le nécessaire.</strong> Un fichier n'est servi que sur les pages qui
-            l'utilisent. Les images arrivent à l'approche de l'écran, les vidéos au clic.
-          </p>
-          <p>
-            <strong>Des médias au bon format.</strong> Images en AVIF aux dimensions affichées, polices du
-            système plutôt que téléchargées.
-          </p>
-          <p>
-            <strong>Ni traceur, ni superflu.</strong> Pas de script tiers sans utilité pour la personne qui
-            consulte la page.
-          </p>
+      </div>
+
+      <figure class="weight">
+        <div class="weight__median" data-page-square style="--page-scale: 0.32">
+          <p class="weight__label tag">page web médiane<strong>2,5&nbsp;Mo</strong></p>
+          <div class="weight__page"></div>
+          <div class="weight__page-track">
+            <p class="weight__label weight__label--page tag">cette page · en direct<strong data-page-weight>&lt; 300&nbsp;ko</strong></p>
+          </div>
         </div>
-        <p class="eco__facts">
-          Cette page : <span data-page-requests>moins de 20</span> requêtes, aucun framework JavaScript,
-          aucune police téléchargée, aucun cookie ni traceur.
-          <span data-page-note hidden>Mesuré en direct dans votre navigateur : le chiffre monte pendant le
-            défilement, chaque image n'étant téléchargée qu'à l'approche de l'écran.</span>
+        <figcaption class="tag">
+          Surfaces proportionnelles au poids téléchargé · médiane
+          <a href="https://httparchive.org/reports/page-weight" rel="noopener" target="_blank">HTTP Archive</a>
+        </figcaption>
+      </figure>
+
+      <div class="eco__side">
+        <ul class="list">
+          <li><strong>Le natif d'abord.</strong> HTML et CSS avant JavaScript, les fonctions du navigateur avant une bibliothèque. Pas de dépendance ajoutée par habitude.</li>
+          <li><strong>Ne charger que le nécessaire.</strong> Un fichier n'est servi que sur les pages qui l'utilisent. Les images arrivent à l'approche de l'écran, les vidéos au clic.</li>
+          <li><strong>Des médias au bon format.</strong> Images en AVIF aux dimensions affichées, polices du système plutôt que téléchargées.</li>
+          <li><strong>Ni traceur, ni superflu.</strong> Pas de script tiers sans utilité pour la personne qui consulte la page.</li>
+        </ul>
+        <p class="eco__facts tag">
+          <strong>Cette page : <span data-page-requests>moins de 20</span> requêtes, aucun framework JavaScript,
+          aucune police téléchargée, aucun cookie ni traceur.</strong>
+          <span data-page-note hidden>Mesuré en direct dans votre navigateur : le chiffre monte pendant le
+            défilement, chaque image n'étant téléchargée que si elle apparaît à l'écran.</span>
         </p>
       </div>
     </section>
 
-    <section id="design" class="work grid">
-      <h2 class="section-title">Quelques réalisations</h2>
-      <p class="work__intro">
-        Identités, sites et interfaces réalisés ces dernières années.
-        Le reste est sur <a href="https://dribbble.com/Median" rel="me noopener" target="_blank">mon profil Dribbble</a>.
-      </p>
+    <div class="grid"><svg class="rule" data-rule></svg></div>
 
-      <ul class="work__list">
-        <li class="work__item work__item--duo">
-          <div class="work__text">
-            <h3>EasyNode</h3>
-            <p class="work__what">Identité, web design, design system et développement</p>
-            <p>
-              Refonte complète de la marque : logo, mascotte et charte graphique, puis le site vitrine
-              et la marketplace, de la maquette au code.
-            </p>
-            <p class="work__links">
-              <a href="https://easy-node.xyz" target="_blank" rel="noopener noreferrer nofollow">Site vitrine</a>
-              <a href="https://app.easy-node.xyz/" target="_blank" rel="noopener noreferrer nofollow">Marketplace</a>
-              <a href="https://dribbble.com/shots/27145069-Easynode-Landing" rel="noopener" target="_blank">Dribbble</a>
-            </p>
-          </div>
-          <div class="work__media">
+    <section id="design" class="work section grid">
+      <div class="sec-head">
+        <h2 class="section-title">Quelques réalisations</h2>
+        <p>
+          Identités, sites et interfaces réalisés ces dernières années.
+          Le reste est sur <a href="https://dribbble.com/Median" rel="me noopener" target="_blank">mon profil Dribbble</a>.
+        </p>
+      </div>
+
+      <ul class="cards">
+        <li class="card">
+          <div class="card__media">
             <picture>
               <source srcset="/assets/img/easynode-landing.avif" type="image/avif">
               <img src="/assets/img/easynode-landing.jpg" width="960" height="640"
-                alt="Landing page EasyNode : fond violet, grand titre « Node running made easy » et mascotte ours polaire.">
+                alt="Landing page EasyNode : fond violet, grand titre « Node running made easy » et mascotte ours polaire.">
             </picture>
             <picture>
               <source srcset="/assets/img/easynode-marketplace.avif" type="image/avif">
               <img src="/assets/img/easynode-marketplace.jpg" width="960" height="640" loading="lazy"
-                alt="Marketplace EasyNode : grille de cartes de nœuds blockchain sur fond jaune.">
+                alt="Marketplace EasyNode : grille de cartes de nœuds blockchain sur fond jaune.">
             </picture>
           </div>
+          <ul class="chips"><li>Identité</li><li>Web design</li><li>Design system</li><li>Développement</li></ul>
+          <h3 class="card__title">EasyNode</h3>
+          <p>
+            Refonte complète de la marque : logo, mascotte et charte graphique, puis le site vitrine
+            et la marketplace, de la maquette au code.
+          </p>
+          <p class="links">
+            <a href="https://easy-node.xyz" target="_blank" rel="noopener noreferrer nofollow">Site vitrine</a>
+            <a href="https://app.easy-node.xyz/" target="_blank" rel="noopener noreferrer nofollow">Marketplace</a>
+            <a href="https://dribbble.com/shots/27145069-Easynode-Landing" rel="noopener" target="_blank">Dribbble</a>
+          </p>
         </li>
-        <li class="work__item">
-          <div class="work__text">
-            <h3>Nouvelles Renaissances</h3>
-            <p class="work__what">Web design</p>
-            <p>
-              Proposition de design pour le site Nouvelles Renaissances, festival en Centre-Val de Loire.
-            </p>
-            <p class="work__links">
-              <a href="https://dribbble.com/shots/24289872-Web-Design-for-Nouvelles-Renaissances" rel="noopener" target="_blank">Voir sur Dribbble</a>
-            </p>
-          </div>
-          <div class="work__media">
+        <li class="card">
+          <div class="card__media">
             <picture>
               <source srcset="/assets/img/nouvelles-renaissances.avif" type="image/avif">
               <img src="/assets/img/nouvelles-renaissances.jpg" width="960" height="640" loading="lazy"
                 alt="Page d'accueil du site Nouvelles Renaissances, avec sa recherche d'événements en une phrase.">
             </picture>
           </div>
+          <ul class="chips"><li>Web design</li></ul>
+          <h3 class="card__title">Nouvelles Renaissances</h3>
+          <p>Proposition de design pour le site Nouvelles Renaissances, festival en Centre-Val de Loire.</p>
+          <p class="links">
+            <a href="https://dribbble.com/shots/24289872-Web-Design-for-Nouvelles-Renaissances" rel="noopener" target="_blank">Voir sur Dribbble</a>
+          </p>
         </li>
-        <li class="work__item">
-          <div class="work__text">
-            <h3>Jack In The Box</h3>
-            <p class="work__what">Web design</p>
-            <p>
-              Proposition de design pour le site Jack In The Box, éditeur de logiciel de gestion des propositions commerciales.
-            </p>
-            <p class="work__links">
-              <a href="https://dribbble.com/shots/24289943-Web-design-for-Jack-In-The-Box" rel="noopener" target="_blank">Voir sur Dribbble</a>
-            </p>
-          </div>
-          <div class="work__media">
-            <picture>
-              <source srcset="/assets/img/jack-in-the-box.avif" type="image/avif">
-              <img src="/assets/img/jack-in-the-box.jpg" width="960" height="640" loading="lazy"
-                alt="Page d'accueil du site Jack In The Box : titre « Proposal Management » et illustration isométrique.">
-            </picture>
-          </div>
-        </li>
-        <li class="work__item">
-          <div class="work__text">
-            <h3>UI de gestion pour l'ADEME</h3>
-            <p class="work__what">UI design d'application métier</p>
-            <p>
-              Design d'interface pour l'outil interne de gestion des projets financés par l'ADEME.
-            </p>
-            <p class="work__links">
-              <a href="https://dribbble.com/shots/24287730-Project-Management-UI" rel="noopener" target="_blank">Voir sur Dribbble</a>
-            </p>
-          </div>
-          <div class="work__media">
+        <li class="card">
+          <div class="card__media">
             <picture>
               <source srcset="/assets/img/project-management-ui.avif" type="image/avif">
               <img src="/assets/img/project-management-ui.jpg" width="960" height="640" loading="lazy"
-                alt="Interface de suivi de dossiers : fil d'étapes, fiche des tiers et synthèse financière.">
+                alt="Interface de suivi de dossiers : fil d'étapes, fiche des tiers et synthèse financière.">
             </picture>
           </div>
+          <ul class="chips"><li>UI design</li><li>Application métier</li></ul>
+          <h3 class="card__title">UI de gestion pour l'ADEME</h3>
+          <p>Design d'interface pour l'outil interne de gestion des projets financés par l'ADEME.</p>
+          <p class="links">
+            <a href="https://dribbble.com/shots/24287730-Project-Management-UI" rel="noopener" target="_blank">Voir sur Dribbble</a>
+          </p>
         </li>
       </ul>
     </section>
 
-    <section id="code" class="tools grid grid--band">
-      <h2 class="section-title">Des outils faits maison</h2>
-      <p class="tools__intro">
-        Ce que j'apprends d'un projet, je le range dans des outils réutilisables :
-        le vôtre démarre sur une base éprouvée plutôt que sur une page blanche.
-      </p>
+    <section id="code" class="tools section band grid grid--band">
+      <div class="sec-head">
+        <h2 class="section-title">Des outils faits maison</h2>
+        <p>
+          Ce que j'apprends d'un projet, je le range dans des outils réutilisables :
+          le vôtre démarre sur une base éprouvée plutôt que sur une page blanche.
+        </p>
+      </div>
 
-      <article class="tool tool--main">
-        <h3 class="tool__name">La Forge</h3>
-        <div class="tool__body">
-          <p class="tool__kind">Générateur de sites WordPress, en service depuis 2019, plus de 1&nbsp;300 commits.</p>
-          <p>
-            Mon point de départ pour chaque site WordPress : une ligne de commande,
-            et un projet complet tourne en local sous Docker avec un thème sur mesure
-            (Timber, Twig, blocs ACF) et tous les composants qu'un site utilise d'habitude.
-          </p>
-          <p>
-            Deux règles guident chaque ajout : la page la plus légère possible,
-            et la plus accessible possible. Le natif avant le JavaScript,
-            et un fichier n'est chargé que sur les pages qui en ont besoin.
-          </p>
-          <p class="tool__stack">WordPress, Timber / Twig, ACF, Docker, Gulp, WooCommerce</p>
-        </div>
-      </article>
+      <ul class="rows">
+        <li>
+          <div class="row__head"><svg width="64" height="64" data-sign="sun"></svg><h3 class="row__title row__title--accent">La Forge</h3></div>
+          <div class="row__body">
+            <ul class="chips"><li>WordPress</li><li>Timber / Twig</li><li>ACF</li><li>Docker</li><li>WooCommerce</li></ul>
+            <p>
+              Générateur de sites WordPress, en service depuis 2019, plus de 1&nbsp;300 commits. Une ligne de commande,
+              et un projet complet tourne en local avec un thème sur mesure et les composants qu'un site utilise d'habitude.
+            </p>
+            <p>Deux règles guident chaque ajout : la page la plus légère possible, et la plus accessible possible.</p>
+          </div>
+        </li>
+        <li>
+          <div class="row__head"><svg width="64" height="64" data-sign="ripple"></svg><h3 class="row__title"><a href="https://corentingautier.dev/snap-carousel/">Snap Carousel</a></h3></div>
+          <div class="row__body">
+            <ul class="chips"><li>Web component</li><li>4&nbsp;kB</li><li>Open source</li></ul>
+            <p>
+              Un carrousel sans dépendance, bâti sur le défilement natif du navigateur (CSS scroll snap).
+              Il se configure en HTML et ne télécharge que les fonctions utilisées.
+            </p>
+            <p class="links">
+              <a href="https://github.com/corentin-gautier/snap-carousel" rel="me noopener" target="_blank">Code source</a>
+              <a href="https://www.npmjs.com/package/snap-carousel.js" rel="noopener" target="_blank">Paquet npm</a>
+            </p>
+          </div>
+        </li>
+        <li>
+          <div class="row__head"><svg width="64" height="64" data-sign="triangle"></svg><h3 class="row__title"><a href="https://corentingautier.dev/core-blocks-enhancer/">Core Blocks Enhancer</a></h3></div>
+          <div class="row__body">
+            <ul class="chips"><li>Extension WordPress</li><li>Open source</li></ul>
+            <p>
+              Des options d'accessibilité, de SEO et de performance ajoutées aux blocs natifs de
+              Gutenberg : niveaux de titres, chargement différé, vidéos YouTube chargées au clic.
+            </p>
+            <p class="links">
+              <a href="https://github.com/corentin-gautier/core-blocks-enhancer" rel="me noopener" target="_blank">Code source</a>
+            </p>
+          </div>
+        </li>
+        <li>
+          <div class="row__head"><svg width="64" height="64" data-sign="diamond"></svg><h3 class="row__title"><a href="https://corentingautier.dev/no-thanks/">No Thanks</a></h3></div>
+          <div class="row__body">
+            <ul class="chips"><li>Consentement</li><li>3&nbsp;kB</li><li>Open source</li></ul>
+            <p>
+              Un bandeau cookies sans dépendance et sans cookie, jusqu'à 60 fois plus léger
+              que les solutions courantes. Do Not Track et Global Privacy Control valent refus.
+              Pour tout site, ou en extension WordPress.
+            </p>
+            <p class="links">
+              <a href="https://github.com/corentin-gautier/no-thanks" rel="me noopener" target="_blank">Code source</a>
+              <a href="https://www.npmjs.com/package/no-thanks.js" rel="noopener" target="_blank">Paquet npm</a>
+            </p>
+          </div>
+        </li>
+      </ul>
 
-      <article class="tool">
-        <h3 class="tool__name"><a href="https://corentingautier.dev/snap-carousel/">Snap Carousel</a></h3>
-        <div class="tool__body">
-          <p class="tool__kind">Web component open source</p>
-          <p>
-            Un carrousel de 4&nbsp;kB, sans dépendance, bâti sur le défilement natif du navigateur
-            (CSS scroll snap). Il se configure en HTML et ne télécharge que les fonctions utilisées.
-          </p>
-          <p class="tool__links">
-            <a href="https://github.com/corentin-gautier/snap-carousel" rel="me noopener" target="_blank">Code source</a>
-            <a href="https://www.npmjs.com/package/snap-carousel.js" rel="noopener" target="_blank">Paquet npm</a>
-          </p>
-        </div>
-      </article>
-
-      <article class="tool">
-        <h3 class="tool__name"><a href="https://corentingautier.dev/core-blocks-enhancer/">Core Blocks Enhancer</a></h3>
-        <div class="tool__body">
-          <p class="tool__kind">Extension WordPress open source</p>
-          <p>
-            Des options d'accessibilité, de SEO et de performance ajoutées aux blocs natifs de
-            Gutenberg : niveaux de titres, chargement différé, vidéos YouTube chargées au clic.
-          </p>
-          <p class="tool__links">
-            <a href="https://github.com/corentin-gautier/core-blocks-enhancer" rel="me noopener" target="_blank">Code source</a>
-          </p>
-        </div>
-      </article>
-
-      <article class="tool">
-        <h3 class="tool__name"><a href="https://corentingautier.dev/no-thanks/">No Thanks</a></h3>
-        <div class="tool__body">
-          <p class="tool__kind">Bandeau de consentement open source</p>
-          <p>
-            Un bandeau cookies de 3&nbsp;kB, sans dépendance et sans cookie, jusqu'à 60 fois plus léger
-            que les solutions courantes. Do Not Track et Global Privacy Control valent refus.
-            Pour tout site, ou en extension WordPress.
-          </p>
-          <p class="tool__links">
-            <a href="https://github.com/corentin-gautier/no-thanks" rel="me noopener" target="_blank">Code source</a>
-            <a href="https://www.npmjs.com/package/no-thanks.js" rel="noopener" target="_blank">Paquet npm</a>
-          </p>
-        </div>
-      </article>
-
-      <aside class="aside-projects" aria-labelledby="annexes-titre">
-        <h3 id="annexes-titre">Et pour le plaisir, hors développement web</h3>
-        <ul class="aside-projects__list">
+      <aside class="side split" aria-labelledby="annexes-titre">
+        <h3 class="subtitle" id="annexes-titre">Et pour le plaisir, hors développement web</h3>
+        <ul class="list">
           <li>
-            <a href="https://corentingautier.dev/backlog-hub/">Backlog Hub</a>, une application Mac et Windows
+            <a href="https://corentingautier.dev/backlog-hub/">Backlog Hub</a>. Une application Mac et Windows
             qui réunit tous mes tableaux de tâches Backlog.md, avec Claude Code à côté.
-            <span class="aside-projects__links"><a href="https://github.com/corentin-gautier/backlog-hub" rel="me noopener" target="_blank">Code</a></span>
+            <a class="tag" href="https://github.com/corentin-gautier/backlog-hub" rel="me noopener" target="_blank">code</a>
           </li>
           <li>
-            <a href="https://corentingautier.dev/macos-start-menu/">macOS Start Menu</a>, un menu Démarrer
+            <a href="https://corentingautier.dev/macos-start-menu/">macOS Start Menu</a>. Un menu Démarrer
             pour Mac qui s'ouvre d'une pression sur la touche ⌘.
-            <span class="aside-projects__links"><a href="https://github.com/corentin-gautier/macos-start-menu" rel="me noopener" target="_blank">Code</a></span>
+            <a class="tag" href="https://github.com/corentin-gautier/macos-start-menu" rel="me noopener" target="_blank">code</a>
           </li>
           <li>
-            <a href="https://cassonademod.com/">Cassonade</a>, un mod Minecraft qui corrige les petits
+            <a href="https://cassonademod.com/">Cassonade</a>. Un mod Minecraft qui corrige les petits
             agacements du jeu sans en changer l'esprit.
-            <span class="aside-projects__links"><a href="https://github.com/corentin-gautier/cassonade" rel="me noopener" target="_blank">Code</a> · <a href="https://www.curseforge.com/minecraft/mc-mods/cassonade" rel="noopener" target="_blank">CurseForge</a></span>
+            <a class="tag" href="https://github.com/corentin-gautier/cassonade" rel="me noopener" target="_blank">code</a>
+            <a class="tag" href="https://www.curseforge.com/minecraft/mc-mods/cassonade" rel="noopener" target="_blank">curseforge</a>
           </li>
           <li>
-            <a href="https://corentingautier.dev/restyle-for-twitch/">Restyle for Twitch</a>, une extension
+            <a href="https://corentingautier.dev/restyle-for-twitch/">Restyle for Twitch</a>. Une extension
             Chrome qui rend l'interface de twitch.tv plus calme.
-            <span class="aside-projects__links"><a href="https://github.com/corentin-gautier/restyle-for-twitch" rel="me noopener" target="_blank">Code</a></span>
+            <a class="tag" href="https://github.com/corentin-gautier/restyle-for-twitch" rel="me noopener" target="_blank">code</a>
           </li>
           <li>
-            <a href="https://github.com/corentin-gautier/androidtv-twitch" rel="me noopener" target="_blank">Twitch Lite</a>,
-            une application Twitch pour Android TV, légère et rapide, qui remplace l'officielle.
+            <a href="https://github.com/corentin-gautier/androidtv-twitch" rel="me noopener" target="_blank">Twitch Lite</a>.
+            Une application Twitch pour Android TV, légère et rapide, qui remplace l'officielle.
           </li>
         </ul>
       </aside>
     </section>
 
-    <section id="methode" class="method grid">
-      <h2 class="section-title">Comment on travaille ensemble</h2>
-      <p class="method__story">
-        On commence par en parler<sup>1</sup>, gratuitement. Je vous fais ensuite une proposition
-        claire<sup>2</sup>. Je conçois les maquettes, vous les validez, puis je développe<sup>3</sup>. On met en ligne, et je reste
-        là pour la suite<sup>4</sup>.
-      </p>
-      <ol class="method__notes">
-        <li>Votre projet, vos objectifs, vos délais et votre budget. Sans engagement.</li>
-        <li>Un périmètre détaillé et un devis au forfait, ou au jour pour une mission de renfort.</li>
-        <li>Les maquettes sont validées avant le développement. Vous suivez l'avancement sur une version de test en ligne.</li>
-        <li>Mise en production, prise en main de l'administration et documentation. Maintenance et évolutions si vous le souhaitez.</li>
-      </ol>
-    </section>
+    <section id="parcours" class="career section grid">
+      <div class="sec-head career__head">
+        <h2 class="section-title">Quatorze ans entre la maquette et le code</h2>
+        <p>
+          Depuis 2012, je travaille à la fois comme web designer et comme développeur front-end et WordPress,
+          avec un intérêt particulier pour l'éco-conception et l'accessibilité. Aujourd'hui, je mets cette
+          expérience au service de vos projets, en freelance.
+        </p>
+        <picture class="career__portrait">
+          <source srcset="/assets/img/corentin-gautier.avif" type="image/avif">
+          <img src="/assets/img/corentin-gautier.jpg" width="240" height="240" loading="lazy"
+            alt="Portrait de Corentin Gautier">
+        </picture>
+      </div>
 
-    <section id="parcours" class="career grid">
-      <h2 class="section-title">Quatorze ans entre la maquette et le code</h2>
-      <picture class="career__portrait">
-        <source srcset="/assets/img/corentin-gautier.avif" type="image/avif">
-        <img src="/assets/img/corentin-gautier.jpg" width="240" height="240" loading="lazy"
-          alt="Portrait de Corentin Gautier">
-      </picture>
-      <p class="career__intro">
-        Depuis 2012, je travaille à la fois comme web designer et comme développeur front-end et WordPress,
-        avec un intérêt particulier pour l'éco-conception et l'accessibilité. Aujourd'hui, je mets cette
-        expérience au service de vos projets, en freelance.
-      </p>
-
-      <ol class="career__list">
+      <ol class="rows">
         <li>
-          <p class="career__year" aria-hidden="true">2024</p>
-          <h3>UI designer &amp; développeur front-end, <span>EasyNode</span></h3>
-          <p class="career__dates"><time datetime="2024-11">Nov. 2024</time> – <time datetime="2026-02">févr. 2026</time></p>
-          <p class="career__desc">
-            Refonte de l'image de marque, logo et charte graphique. Web design et design system
-            du site et de la marketplace, communication visuelle, développement React, web3 et WordPress, SEO.
-            Voir le <a href="https://easy-node.xyz" target="_blank" rel="noopener noreferrer nofollow">site vitrine</a>
-            et la <a href="https://app.easy-node.xyz/" target="_blank" rel="noopener noreferrer nofollow">marketplace</a>.
-          </p>
+          <div class="row__head"><p class="row__year" aria-hidden="true">2024</p></div>
+          <div class="row__body">
+            <h3 class="row__role">UI designer &amp; développeur front-end, <span>EasyNode</span></h3>
+            <p class="row__dates"><time datetime="2024-11">nov. 2024</time> – <time datetime="2026-02">févr. 2026</time></p>
+            <p>
+              Refonte de l'image de marque, logo et charte graphique. Web design et design system
+              du site et de la marketplace, communication visuelle, développement React, web3 et WordPress, SEO.
+              Voir le <a href="https://easy-node.xyz" target="_blank" rel="noopener noreferrer nofollow">site vitrine</a>
+              et la <a href="https://app.easy-node.xyz/" target="_blank" rel="noopener noreferrer nofollow">marketplace</a>.
+            </p>
+          </div>
         </li>
         <li>
-          <p class="career__year" aria-hidden="true">2015</p>
-          <h3>Développeur front-end, UI designer &amp; expert technique, <span>Conserto</span></h3>
-          <p class="career__dates"><time datetime="2015-07">Juil. 2015</time> – <time datetime="2024-09">sept. 2024</time></p>
-          <p class="career__desc">
-            Développement WordPress, front-end, Angular, React et mobile hybride (Cordova, Capacitor). Web design,
-            éco-conception et accessibilité, conseil technique et avant-vente.
-          </p>
+          <div class="row__head"><p class="row__year" aria-hidden="true">2015</p></div>
+          <div class="row__body">
+            <h3 class="row__role">Développeur front-end, UI designer &amp; expert technique, <span>Conserto</span></h3>
+            <p class="row__dates"><time datetime="2015-07">juil. 2015</time> – <time datetime="2024-09">sept. 2024</time></p>
+            <p>
+              Développement WordPress, front-end, Angular, React et mobile hybride (Cordova, Capacitor). Web design,
+              éco-conception et accessibilité, conseil technique et avant-vente.
+            </p>
+          </div>
         </li>
         <li>
-          <p class="career__year" aria-hidden="true">2012</p>
-          <h3>Développeur front-end, <span>Raccourci</span></h3>
-          <p class="career__dates"><time datetime="2012-06">Juin 2012</time> – <time datetime="2015-07">juil. 2015</time></p>
-          <p class="career__desc">
-            Intégration HTML, CSS et JavaScript, développement AngularJS, intégration sous Drupal, web design.
-            Juste après un DUT Services et réseaux de communication.
-          </p>
+          <div class="row__head"><p class="row__year" aria-hidden="true">2012</p></div>
+          <div class="row__body">
+            <h3 class="row__role">Développeur front-end, <span>Raccourci</span></h3>
+            <p class="row__dates"><time datetime="2012-06">juin 2012</time> – <time datetime="2015-07">juil. 2015</time></p>
+            <p>
+              Intégration HTML, CSS et JavaScript, développement AngularJS, intégration sous Drupal, web design.
+              Juste après un DUT Services et réseaux de communication.
+            </p>
+          </div>
         </li>
       </ol>
     </section>
 
-    <section id="contact" class="contact grid grid--band">
-      <h2 class="section-title">Un projet en tête ?</h2>
-      <p class="contact__text">
-        Un site à créer ou à refondre, des maquettes, un renfort sur votre équipe, un audit ?
-        Le premier échange est gratuit et sans engagement.
-      </p>
-      <a class="contact__big" href="mailto:contact@corentingautier.pro">
-        <span style="--i: 0">Écrivez-moi</span>
-        <span style="--i: 22">par email</span>
-      </a>
+    <div class="grid"><svg class="rule" data-rule></svg></div>
+
+    <section id="contact" class="contact section grid">
+      <svg class="contact__rings" data-rings></svg>
+      <div class="sec-head">
+        <h2 class="section-title">Un projet en tête ?</h2>
+        <p>
+          Un site à créer ou à refondre, des maquettes, un renfort sur votre équipe, un audit ?
+          Le premier échange est gratuit et sans engagement.
+        </p>
+      </div>
+      <a class="contact__big display" href="mailto:contact@corentingautier.pro">Écrivez-moi<br>par email</a>
       <ul class="contact__links">
         <li><a href="mailto:contact@corentingautier.pro">contact@corentingautier.pro</a></li>
         <li><a href="https://github.com/corentin-gautier" rel="me noopener" target="_blank">GitHub</a></li>
@@ -542,10 +537,11 @@
     <p>Site statique, sans cookie ni traceur. <a href="/mentions-legales.html">Mentions légales</a></p>
   </footer>
 
+  <script type="module" src="/design-system/lines.js"></script>
   <script type="module">
     // Poids réellement téléchargé par cette page, comparé à la page web médiane
     const MEDIAN_BYTES = 2_500_000;
-    const kilo = (bytes) => `${Math.max(1, Math.round(bytes / 1000))} ko`;
+    const kilo = (bytes) => `${Math.max(1, Math.round(bytes / 1000))} ko`;
     const set = (name, value) =>
       document.querySelectorAll(`[data-page-${name}]`).forEach((el) => { el.textContent = value; });
 
@@ -583,8 +579,8 @@
       set('weight', kilo(bytes));
       set('requests', entries.length);
       // Le côté du carré suit la racine du poids : les surfaces restent proportionnelles
-      document.querySelector('[data-page-square]').style.width =
-        `${Math.min(100, Math.sqrt(bytes / MEDIAN_BYTES) * 100)}%`;
+      document.querySelector('[data-page-square]').style.setProperty('--page-scale',
+        Math.min(1, Math.max(0.03, Math.sqrt(bytes / MEDIAN_BYTES))));
       document.querySelector('[data-page-note]').hidden = false;
     };
 
@@ -601,7 +597,7 @@
     const lightbox = document.querySelector('[data-lightbox]');
     const lightboxImg = document.querySelector('[data-lightbox-img]');
     const lightboxCaption = document.querySelector('[data-lightbox-caption]');
-    const shots = [...document.querySelectorAll('.work__media img')];
+    const shots = [...document.querySelectorAll('.card__media img')];
     let current = 0;
 
     const show = (index) => {
@@ -609,14 +605,14 @@
       const shot = shots[current];
       lightboxImg.src = shot.currentSrc || shot.src;
       lightboxImg.alt = shot.alt;
-      lightboxCaption.textContent = `${shot.closest('.work__item').querySelector('h3').textContent} · ${current + 1}\u00a0/\u00a0${shots.length}`;
+      lightboxCaption.textContent = `${shot.closest('.card').querySelector('h3').textContent} · ${current + 1} / ${shots.length}`;
     };
 
     shots.forEach((shot, index) => {
       const button = document.createElement('button');
       button.type = 'button';
-      button.className = 'work__zoom';
-      button.setAttribute('aria-label', `Agrandir l'image\u00a0: ${shot.alt}`);
+      button.className = 'zoom';
+      button.setAttribute('aria-label', `Agrandir l'image : ${shot.alt}`);
       const picture = shot.closest('picture');
       picture.before(button);
       button.append(picture);

@@ -6,6 +6,8 @@ type: guide
 
 OBS overlays for Twitch streams, in the portfolio's style (dark paper, lime marker). In `stream/`, not published with the site. Full parameter list: the comment at the top of `overlay.html`.
 
+Colours and fonts come from the [design system](/documentation/6/design-system): each page links `../design-system/ds.css` (a relative path, so OBS's `file://` sources work) and maps its own names (`--paper`, `--ink`) to the system's tokens. `serve.mjs` serves `/design-system/` from the repo for the studio.
+
 ## Files
 
 | File | Role |
