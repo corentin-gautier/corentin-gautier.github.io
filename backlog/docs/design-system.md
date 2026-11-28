@@ -36,7 +36,7 @@ The build minifies them into `dist/design-system/`; `tools/` is not published.
 - `.sec-head`, `.rows`, `.cards`, `.split` reuse the parent grid's columns (subgrid).
 - Five type sizes (`--t-display`, `--t-title`, `--t-card`, `--t-body`, `--t-small`) plus 12 px mono (`.tag`). Section titles in the serif italic.
 - Keywords are `.chips` (framed mono capitals), never plain mono text.
-- One accent element per drawing; the marker `.mark` (a lime stroke along the bottom of the word) for one word per page at most.
+- One accent element per drawing; the marked word `.mark` (lime, in a thin lime frame like a design-tool selection) for one word per page at most.
 
 ## Components
 

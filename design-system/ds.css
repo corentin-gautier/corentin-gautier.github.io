@@ -268,14 +268,16 @@
   }
 
   /* The lime marker */
-  /* The lime marker: a thick stroke along the bottom of the word, as with a highlighter */
+  /* The marked word: lime, in a thin frame like a selection in a design tool.
+     Its own line box, so the frame neither crowds the letters nor overlaps the lines around it */
   .mark {
-    padding: 0 0.04em;
-    background: linear-gradient(transparent 78%, var(--accent) 78% 94%, transparent 94%);
-    color: inherit;
+    display: inline-block;
+    margin-inline-end: 0.04em;
+    padding: 0.04em 0.1em 0.1em;
+    border: max(1.5px, 0.025em) solid var(--accent);
+    color: var(--accent);
     font-weight: 300;
-    -webkit-box-decoration-break: clone;
-    box-decoration-break: clone;
+    line-height: 1;
   }
 
   /* Keywords: framed, set apart from running text */
