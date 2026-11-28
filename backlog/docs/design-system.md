@@ -41,6 +41,8 @@ The build minifies them into `dist/design-system/`; `tools/` is not published.
 
 ## Utilities and components
 
+A site's own CSS holds only what no other site has: before adding a rule, check `ds.css` for the component or attribute that already does it.
+
 Utilities are attributes, components are classes, so the markup stays short: `<section class="tools" grid="band" section band>`, `<ul class="chips" flex="wrap">`, `<p muted small>`, `<span accent>`. Above all for the layout CSS repeated across components (flex, wrap, alignment).
 
 | Attribute | Effect |
@@ -53,10 +55,12 @@ Utilities are attributes, components are classes, so the markup stays short: `<s
 | `tag` | 12 px mono label |
 | `mark` | the marked word, lime in a thin frame |
 | `accent`, `muted`, `small` | lime, muted colour, 15 px |
+| `chip` | one keyword in the chip style (a button, a label, an output); with `accent`, a lime border |
+| `numbered` | on `main`: each section title gets 01, 02… above it |
 
 ## Components
 
-`.site-header` (`.wordmark`, `.nav`, `.site-header__end`), `.sec-head`, `.voice-design`, `.voice-code` (kept as classes: the stream overlay builds them), `.chips`, `.cta`, `.button` (`--ghost`), `.links`, `.rows` (`.row__head`, `.row__title`, `.row__body`, `.row__year`), `.cards` (`.card__media`, `.card__title`), `.list`, `.facts`, `.split`, `.prose`, `.frame`, `.rule`, `.support` (the Ko-fi band, right after the hero: `.support__lead` with `.support__cup` and a `.subtitle`, `.support__body` with the text and a `.button`), `.site-footer`, `.skip-link`, `.visually-hidden`.
+`.site-header` (`.wordmark`, `.nav`, `.site-header__end`), `.sec-head`, `.voice-design`, `.voice-code` (kept as classes: the stream overlay builds them), `.chips`, `.cta`, `.button` (`--ghost`), `.links`, `.rows` (`.row__head`, `.row__title`, `.row__body`, `.row__year`), `.cards` (`.card__media`, `.card__title`), `.list`, `.facts`, `.split`, `.prose`, `.frame`, `.rule`, `.hero` (`__kicker`, `__title`, `__facts`, `__text`, `__waves`), `.actions`, `.index` (a list, or a nav holding one), `.steps`, `.note`, `.support` (the Ko-fi band, right after the hero: `.support__lead` with `.support__cup` and a `.subtitle`, `.support__body` with the text and a `.button`), `.site-footer`, `.skip-link`, `.visually-hidden`.
 
 ## Line art
 

@@ -118,6 +118,16 @@
     font-size: 0.9em;
   }
 
+  /* Inline code and keys, framed; code blocks are framed by their pre */
+  :not(pre) > code,
+  kbd {
+    padding: 0.1em 0.3em;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    color: var(--fg);
+    overflow-wrap: anywhere;
+  }
+
   @media (min-width: 62rem) {
     html {
       scroll-padding-top: 5.5rem;
@@ -311,13 +321,28 @@
     gap: 0.375rem;
   }
 
-  .chips > * {
+  .chips > *,
+  [chip] {
     padding: 0.3rem 0.45rem 0.25rem;
     border: 1px solid var(--line-strong);
     border-radius: 3px;
     font: 500 0.6875rem/1 var(--mono);
     letter-spacing: 0.08em;
     text-transform: uppercase;
+  }
+
+  /* A keyword that stands out: <li accent> in a .chips list, or [chip][accent] */
+  .chips > [accent],
+  [chip][accent] {
+    border-color: var(--accent);
+  }
+
+  /* A side note, a lime rule on its left */
+  .note {
+    padding-inline-start: 1rem;
+    border-inline-start: 2px solid var(--accent);
+    color: var(--muted);
+    font-size: var(--t-small);
   }
 
   /* Links and actions */
@@ -443,6 +468,15 @@
     color: var(--muted);
   }
 
+  /* Secondary text inside components: one place for its colour and size */
+  :is(.row__body, .support__body) p,
+  .card > p,
+  .list > li,
+  .index span {
+    color: var(--muted);
+    font-size: var(--t-small);
+  }
+
   /* Rows: sign + title left, keywords + text right */
 
   .rows > li {
@@ -486,10 +520,6 @@
     margin-bottom: 0.7rem;
   }
 
-  .row__body p {
-    color: var(--muted);
-    font-size: var(--t-small);
-  }
 
   .row__body p + p {
     margin-top: 0.5rem;
@@ -547,8 +577,6 @@
   .card > p {
     max-width: 34rem;
     margin-top: 0.4rem;
-    color: var(--muted);
-    font-size: var(--t-small);
   }
 
   .card > .links {
@@ -560,8 +588,6 @@
   .list > li {
     padding-block: 1rem;
     border-top: 1px solid var(--line);
-    color: var(--muted);
-    font-size: var(--t-small);
   }
 
   .list > li:last-child {
@@ -629,16 +655,15 @@
     list-style: square;
   }
 
+  .prose .chips {
+    padding: 0;
+    list-style: none;
+  }
+
   .prose li::marker {
     color: var(--accent);
   }
 
-  .prose code {
-    padding: 0.1em 0.3em;
-    border: 1px solid var(--line);
-    border-radius: 3px;
-    color: var(--fg);
-  }
 
   .prose pre {
     overflow-x: auto;
@@ -714,6 +739,124 @@
     display: none;
   }
 
+  /* Hero: kicker, title, facts on the left, text and actions on the column 7 axis */
+  .hero {
+    padding-top: clamp(3rem, calc(6.7 * var(--vw)), 6rem);
+  }
+
+  .hero__kicker {
+    display: block;
+    margin-bottom: 1.25rem;
+  }
+
+  /* A title set line by line: each child span is a line, the marked word stays inline */
+  .hero__title > span:not([mark]) {
+    display: block;
+  }
+
+  .hero__facts {
+    margin-top: clamp(2.5rem, calc(5 * var(--vw)), 4.5rem);
+  }
+
+  .hero__text {
+    margin-top: 2rem;
+    font-size: 1.2rem;
+    line-height: 1.5;
+  }
+
+  .hero__text p + p {
+    margin-top: 1.25rem;
+  }
+
+  /* A row of buttons */
+  .actions {
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+
+  /* Index: links to the page's parts, three by three; a list, or a nav holding one */
+  .index,
+  .index > ul {
+    display: grid;
+    grid-template-columns: subgrid;
+  }
+
+  .index > ul,
+  .index li {
+    grid-column: 1 / -1;
+  }
+
+  .index li {
+    border-top: 1px solid var(--line);
+  }
+
+  .index a {
+    display: block;
+    height: 100%;
+    padding-block: 1rem 1.1rem;
+    text-decoration: none;
+  }
+
+  .index strong {
+    display: block;
+    font-weight: 650;
+  }
+
+  .index a:hover strong {
+    text-decoration: underline 2px var(--accent);
+    text-underline-offset: 0.2em;
+  }
+
+  /* Numbered steps, the number in a lime square */
+  .steps {
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+
+  .steps > li {
+    position: relative;
+    padding-inline-start: 2.75rem;
+    counter-increment: step;
+  }
+
+  .steps > li + li {
+    margin-top: 1rem;
+  }
+
+  .steps > li::before {
+    content: counter(step);
+    position: absolute;
+    top: 0;
+    inset-inline-start: 0;
+    width: 1.75rem;
+    height: 1.75rem;
+    background: var(--accent);
+    color: var(--on-accent);
+    font: 600 var(--t-tag)/1.75rem var(--mono);
+    text-align: center;
+  }
+
+  .steps strong {
+    color: var(--fg);
+  }
+
+  /* Numbered sections: <main numbered>, each section title gets 01, 02… above it */
+  [numbered] {
+    counter-reset: section;
+  }
+
+  [numbered] .sec-head [section-title]::before {
+    content: counter(section, decimal-leading-zero);
+    content: counter(section, decimal-leading-zero) / "";
+    counter-increment: section;
+    display: block;
+    margin-bottom: 1rem;
+    color: var(--accent);
+    font: 500 var(--t-tag)/1 var(--mono);
+    letter-spacing: 0.08em;
+  }
+
   /* Ko-fi: one band right after the hero, a cup and a serif title left, the text and a button on the column 7 axis */
   .support {
     align-items: center;
@@ -729,11 +872,6 @@
     flex: none;
     width: 2.5rem;
     height: 2.5rem;
-  }
-
-  .support__body p {
-    color: var(--muted);
-    font-size: var(--t-small);
   }
 
   .support__body .button {
@@ -843,10 +981,29 @@
     .site-footer > :nth-child(2) {
       grid-column: 7 / -1;
     }
+
+    .hero__facts {
+      grid-column: 1 / 7;
+    }
+
+    .hero__text {
+      grid-column: 7 / 12;
+      margin-top: clamp(2.5rem, calc(5 * var(--vw)), 4.5rem);
+    }
+
+    .index li {
+      grid-column: span 4;
+    }
   }
 
   @media (min-width: 48rem) {
     .cards > * {
+      grid-column: span 6;
+    }
+  }
+
+  @media (min-width: 48rem) and (max-width: 61.99rem) {
+    .index li {
       grid-column: span 6;
     }
   }
