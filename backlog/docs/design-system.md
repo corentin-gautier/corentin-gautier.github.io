@@ -45,4 +45,4 @@ The build minifies them into `dist/design-system/`; `tools/` is not published.
 
 ## Line art
 
-`data-waves` (a hero's drawing, `class="hero__waves"`, placed right after the `h1`: stacked waves for the portfolio, `data-waves="noise"` Restyle for Twitch, `"cookie"` No Thanks, `"blocks"` Core Blocks Enhancer, `"slides"` Snap Carousel; behind the title on the right on desktop, a band under it on phones), `data-rule` (section separator, add `class="rule"`), `data-rings` (arcs from the bottom edge), `data-sign="…"` (64 px sign: design, wordpress, hexagon, phone, leaf, sun, ripple, triangle, diamond).
+`data-waves` (a hero's drawing, `class="hero__waves"`, placed right after the `h1`: stacked waves for the portfolio, `data-waves="noise"` Restyle for Twitch, `"cookie"` No Thanks, `"blocks"` Core Blocks Enhancer, `"snap"` Snap Carousel (lines snapping step by step); behind the title on the right on desktop, a band under it on phones), `data-rule` (section separator, add `class="rule"`), `data-rings` (arcs from the bottom edge), `data-sign="…"` (64 px sign: design, wordpress, hexagon, phone, leaf, sun, ripple, triangle, diamond).

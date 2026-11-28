@@ -30,7 +30,7 @@ const frame = (svg, w, h, fit = 'none') => {
 };
 
 // Hero drawings, 720 × 500: one family (fine strokes, one line in the accent), one theme per site.
-// data-waves (or data-waves="waves"): calm stacked waves (the portfolio); "noise", "cookie", "blocks", "slides" for the tool sites.
+// data-waves (or data-waves="waves"): calm stacked waves (the portfolio); "noise", "cookie", "blocks", "snap" (or "slides") for the tool sites.
 const HEROES = {
   // Stacked waves
   waves(svg) {
@@ -89,6 +89,20 @@ const HEROES = {
     const cells = [];
     for (let x = 0; x < 4; x++) for (let y = 0; y < 4; y++) for (let z = 0; z < 3 - Math.max(x, y) + (x === 0 && y === 0 ? 1 : 0); z++) cells.push([x, y, z]);
     cells.sort((a, b) => (a[0] + a[1] + a[2]) - (b[0] + b[1] + b[2]) || a[2] - b[2]).forEach(([x, y, z]) => cube(x, y, z, x === 1 && y === 0 && z === 1));
+  },
+
+  // Scroll snapping: stacked lines that hold still, then snap to the next point, light marks at the snap points
+  snap(svg) {
+    const w = 720, h = 500, n = 18, hi = 7, P = 120;
+    const ease = (f) => (f < 0.62 ? 0 : ((t) => t * t * (3 - 2 * t))((f - 0.62) / 0.38));
+    for (let x = P; x < w; x += P) path(svg, line([[x, h * 0.04], [x, h * 0.96]]), { opacity: 0.1 });
+    for (let k = 0; k < n; k++) {
+      const m = k / n, y0 = h * 0.2 + m * h * 0.66, shift = (k % 3) * 0.04;
+      path(svg, line(steps(0, w, 3).map((x) => {
+        const u = x / P + shift, f = u - Math.floor(u);
+        return [x, y0 - (Math.floor(u) + ease(f) - w / P / 2) * h * 0.042];
+      })), k === hi ? { hi: true, width: 3 } : { opacity: 0.08 + 0.07 * (1 - m) });
+    }
   },
 
   // A row of slides receding on both sides, the snapped one in the accent, its dots below
