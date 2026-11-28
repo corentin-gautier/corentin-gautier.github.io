@@ -268,11 +268,14 @@
   }
 
   /* The lime marker */
+  /* The lime marker: a thick stroke along the bottom of the word, as with a highlighter */
   .mark {
-    padding: 0 0.06em;
-    background: var(--accent);
-    color: var(--on-accent);
+    padding: 0 0.04em;
+    background: linear-gradient(transparent 78%, var(--accent) 78% 94%, transparent 94%);
+    color: inherit;
     font-weight: 300;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
   }
 
   /* Keywords: framed, set apart from running text */
