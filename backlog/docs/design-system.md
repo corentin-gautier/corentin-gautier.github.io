@@ -31,17 +31,31 @@ The build minifies them into `dist/design-system/`; `tools/` is not published.
 
 ## Rules
 
-- One 12-column `.grid`, content capped at `--page` (84rem); `.grid--band` for a full-width background.
+- One 12-column `[grid]`, content capped at `--page` (84rem); `[grid="band"]` for a full-width background.
 - Secondary content sits on the column 7 axis: menu, section intros, row texts, the second card.
 - `.sec-head`, `.rows`, `.cards`, `.split` reuse the parent grid's columns (subgrid).
 - Titles (`h1`) in one typeface, the sans; the marked word is the only emphasis. The serif is for section titles.
-- Five type sizes (`--t-display`, `--t-title`, `--t-card`, `--t-body`, `--t-small`) plus 12 px mono (`.tag`). Section titles in the serif italic.
+- Five type sizes (`--t-display`, `--t-title`, `--t-card`, `--t-body`, `--t-small`) plus 12 px mono (`[tag]`). Section titles (`[section-title]`) in the serif italic.
 - Keywords are `.chips` (framed mono capitals), never plain mono text.
-- One accent element per drawing; the marked word `.mark` (lime, in a thin lime frame like a design-tool selection) for one word per page at most.
+- One accent element per drawing; the marked word `[mark]` (lime, in a thin lime frame like a design-tool selection) for one word per page at most.
+
+## Utilities and components
+
+Utilities are attributes, components are classes, so the markup stays short: `<section class="tools" grid="band" section band>`, `<p muted small>`, `<span accent>`.
+
+| Attribute | Effect |
+| --- | --- |
+| `grid`, `grid="band"` | 12-column grid capped at `--page`; `band` runs full width |
+| `section` | section padding |
+| `band` | one tone lighter background |
+| `display`, `title`, `section-title`, `subtitle` | type styles |
+| `tag` | 12 px mono label |
+| `mark` | the marked word, lime in a thin frame |
+| `accent`, `muted`, `small` | lime, muted colour, 15 px |
 
 ## Components
 
-`.site-header` (`.wordmark`, `.nav`, `.site-header__end`), `.section`, `.band`, `.sec-head`, `.display`, `.title`, `.section-title`, `.subtitle`, `.voice-design`, `.voice-code`, `.tag`, `.mark`, `.chips`, `.cta`, `.button` (`--ghost`), `.links`, `.rows` (`.row__head`, `.row__title`, `--accent`, `.row__body`, `.row__year`), `.cards` (`.card__media`, `.card__title`), `.list`, `.facts`, `.split`, `.prose`, `.frame`, `.rule`, `.support` (the Ko-fi band, right after the hero: `.support__lead` with `.support__cup` and a `.subtitle`, `.support__body` with the text and a `.button`), `.site-footer`, `.skip-link`, `.visually-hidden`.
+`.site-header` (`.wordmark`, `.nav`, `.site-header__end`), `.sec-head`, `.voice-design`, `.voice-code` (kept as classes: the stream overlay builds them), `.chips`, `.cta`, `.button` (`--ghost`), `.links`, `.rows` (`.row__head`, `.row__title`, `.row__body`, `.row__year`), `.cards` (`.card__media`, `.card__title`), `.list`, `.facts`, `.split`, `.prose`, `.frame`, `.rule`, `.support` (the Ko-fi band, right after the hero: `.support__lead` with `.support__cup` and a `.subtitle`, `.support__body` with the text and a `.button`), `.site-footer`, `.skip-link`, `.visually-hidden`.
 
 ## Line art
 

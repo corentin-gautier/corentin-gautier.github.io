@@ -131,7 +131,7 @@
 <body>
   <a class="skip-link" href="#contenu">Aller au contenu</a>
 
-  <header class="site-header grid grid--band">
+  <header class="site-header" grid="band">
     <a class="wordmark" href="/" aria-label="Corentin Gautier, accueil">
       <span class="wordmark__mark" aria-hidden="true">
         <svg viewBox="0 0 64 64" width="28" height="28">
@@ -164,20 +164,20 @@
 
   <main id="contenu">
 
-    <section class="hero section grid">
-      <h1 class="hero__title display">
+    <section class="hero" grid section>
+      <h1 class="hero__title" display>
         <small class="hero__kicker">Basé à Bordeaux · Design, développement front-end et sites WordPress sur mesure</small>
         <span>Web designer</span>
         <span>&amp; développeur</span>
         <span>front-end freelance,</span>
-        <span>pour un web plus <span class="mark">léger</span>.</span>
+        <span>pour un web plus <span mark>léger</span>.</span>
       </h1>
       <svg class="hero__waves" data-waves></svg>
 
       <ul class="hero__facts facts">
-        <li><span class="tag">lieu</span><strong>Bordeaux ou à distance</strong></li>
-        <li><span class="tag">depuis</span><strong>2012</strong></li>
-        <li><span class="tag">statut</span><strong>Disponible</strong></li>
+        <li><span tag>lieu</span><strong>Bordeaux ou à distance</strong></li>
+        <li><span tag>depuis</span><strong>2012</strong></li>
+        <li><span tag>statut</span><strong>Disponible</strong></li>
       </ul>
 
       <div class="hero__text">
@@ -189,11 +189,11 @@
       </div>
     </section>
 
-    <div class="grid"><svg class="rule" data-rule></svg></div>
+    <div grid><svg class="rule" data-rule></svg></div>
 
-    <section id="services" class="services section grid">
+    <section id="services" class="services" grid section>
       <div class="sec-head">
-        <h2 class="section-title">Ce que je fais :</h2>
+        <h2 section-title>Ce que je fais :</h2>
         <p>
           Pour des entreprises, des associations, des agences ou des startups : sites vitrines, éditoriaux,
           boutiques en ligne, applications métier ou mobiles. Le design, le code, ou les deux.
@@ -239,9 +239,9 @@
       </ul>
     </section>
 
-    <section id="eco-conception" class="eco section grid">
+    <section id="eco-conception" class="eco" grid section>
       <div class="sec-head">
-        <h2 class="section-title">Éco-conception : des sites sobres, donc rapides</h2>
+        <h2 section-title>Éco-conception : des sites sobres, donc rapides</h2>
         <p>
           Un site éco-conçu ne charge que ce dont il a besoin. Il consomme moins d'énergie,
           s'affiche plus vite sur un téléphone ou un réseau lent, et se référence mieux.
@@ -251,13 +251,13 @@
 
       <figure class="weight">
         <div class="weight__median" data-page-square style="--page-scale: 0.32">
-          <p class="weight__label tag">page web médiane<strong>2,5&nbsp;Mo</strong></p>
+          <p class="weight__label" tag>page web médiane<strong>2,5&nbsp;Mo</strong></p>
           <div class="weight__page"></div>
           <div class="weight__page-track">
-            <p class="weight__label weight__label--page tag">cette page · en direct<strong data-page-weight>&lt; 300&nbsp;ko</strong></p>
+            <p class="weight__label weight__label--page" tag>cette page · en direct<strong data-page-weight>&lt; 300&nbsp;ko</strong></p>
           </div>
         </div>
-        <figcaption class="tag">
+        <figcaption tag>
           médiane
           <a href="https://httparchive.org/reports/page-weight" rel="noopener" target="_blank">HTTP Archive</a>
         </figcaption>
@@ -272,7 +272,7 @@
           <li><strong>Chaque fonctionnalité est auditée</strong>, on ne garde que ce qui est nécessaire.</li>
           <li><strong>Des outils fait maison et éprouvés.</strong> Chaque projet bénéficie de solutions réutilisables et fiables, issues de l'expérience accumulée.</li>
         </ul>
-        <p class="eco__facts tag">
+        <p class="eco__facts" tag>
           <strong>Cette page : <span data-page-requests>moins de 20</span> requêtes, aucun framework JavaScript,
           aucune police téléchargée, aucun cookie ni traceur.</strong>
           <span data-page-note hidden>Mesuré en direct dans votre navigateur : le chiffre monte pendant le
@@ -281,12 +281,12 @@
       </div>
     </section>
 
-    <div class="grid"><svg class="rule" data-rule></svg></div>
+    <div grid><svg class="rule" data-rule></svg></div>
 
     <!-- Réalisations -->
-    <section id="design" class="work section grid">
+    <section id="design" class="work" grid section>
       <div class="sec-head">
-        <h2 class="section-title">Quelques réalisations</h2>
+        <h2 section-title>Quelques réalisations</h2>
         <p>
           Identités, sites et interfaces réalisés ces dernières années.
           Le reste est sur <a href="https://dribbble.com/Median" rel="me noopener" target="_blank">mon profil Dribbble</a>.
@@ -353,9 +353,9 @@
     </section>
 
     <!-- Outils faits maison -->
-    <section id="code" class="tools section band grid grid--band">
+    <section id="code" class="tools" grid="band" section band>
       <div class="sec-head">
-        <h2 class="section-title">Des outils faits maison</h2>
+        <h2 section-title>Des outils faits maison</h2>
         <p>
           Des outils réutilisables issus de mes années d'expérience : un projet démarre sur une base éprouvée plutôt que sur une page blanche et on ne refait pas les mêmes erreurs.
         </p>
@@ -363,7 +363,7 @@
 
       <ul class="rows">
         <li>
-          <div class="row__head"><svg width="64" height="64" data-sign="sun"></svg><h3 class="row__title row__title--accent">La Forge</h3></div>
+          <div class="row__head"><svg width="64" height="64" data-sign="sun"></svg><h3 class="row__title" accent>La Forge</h3></div>
           <div class="row__body">
             <ul class="chips"><li>WordPress</li><li>Timber / Twig</li><li>ACF</li><li>Docker</li><li>WooCommerce</li></ul>
             <p>
@@ -418,28 +418,28 @@
       </ul>
 
       <aside class="side split" aria-labelledby="annexes-titre">
-        <h3 class="subtitle" id="annexes-titre">Et quelques projets annexes</h3>
+        <h3 subtitle id="annexes-titre">Et quelques projets annexes</h3>
         <ul class="list">
           <li>
             <a href="https://corentingautier.dev/backlog-hub/">Backlog Hub</a>. Une application Mac et Windows
             qui réunit tous mes tableaux de tâches Backlog.md, avec Claude Code à côté.
-            <a class="tag" href="https://github.com/corentin-gautier/backlog-hub" rel="me noopener" target="_blank">code</a>
+            <a tag href="https://github.com/corentin-gautier/backlog-hub" rel="me noopener" target="_blank">code</a>
           </li>
           <li>
             <a href="https://corentingautier.dev/macos-start-menu/">macOS Start Menu</a>. Un menu Démarrer
             pour Mac qui s'ouvre d'une pression sur la touche ⌘.
-            <a class="tag" href="https://github.com/corentin-gautier/macos-start-menu" rel="me noopener" target="_blank">code</a>
+            <a tag href="https://github.com/corentin-gautier/macos-start-menu" rel="me noopener" target="_blank">code</a>
           </li>
           <li>
             <a href="https://cassonademod.com/">Cassonade</a>. Un mod Minecraft qui corrige les petits
             agacements du jeu sans en changer l'esprit.
-            <a class="tag" href="https://github.com/corentin-gautier/cassonade" rel="me noopener" target="_blank">code</a>
-            <a class="tag" href="https://www.curseforge.com/minecraft/mc-mods/cassonade" rel="noopener" target="_blank">curseforge</a>
+            <a tag href="https://github.com/corentin-gautier/cassonade" rel="me noopener" target="_blank">code</a>
+            <a tag href="https://www.curseforge.com/minecraft/mc-mods/cassonade" rel="noopener" target="_blank">curseforge</a>
           </li>
           <li>
             <a href="https://corentingautier.dev/restyle-for-twitch/">Restyle for Twitch</a>. Une extension
             Chrome qui rend l'interface de twitch.tv plus calme.
-            <a class="tag" href="https://github.com/corentin-gautier/restyle-for-twitch" rel="me noopener" target="_blank">code</a>
+            <a tag href="https://github.com/corentin-gautier/restyle-for-twitch" rel="me noopener" target="_blank">code</a>
           </li>
           <li>
             <a href="https://github.com/corentin-gautier/androidtv-twitch" rel="me noopener" target="_blank">Twitch Lite</a>.
@@ -449,9 +449,9 @@
       </aside>
     </section>
 
-    <section id="parcours" class="career section grid">
+    <section id="parcours" class="career" grid section>
       <div class="sec-head career__head">
-        <h2 class="section-title">Quatorze ans d'expérience, de la maquette au code</h2>
+        <h2 section-title>Quatorze ans d'expérience, de la maquette au code</h2>
         <p>
           Depuis 2012, je travaille à la fois comme web designer et comme développeur front-end et WordPress,
           avec un intérêt particulier pour l'éco-conception et l'accessibilité. Aujourd'hui, je mets cette
@@ -461,7 +461,7 @@
 
       <ol class="rows">
         <li>
-          <div class="row__head"><p class="row__year" aria-hidden="true">2024</p></div>
+          <div class="row__head"><p class="row__year" accent aria-hidden="true">2024</p></div>
           <div class="row__body">
             <h3 class="row__role">UI designer &amp; développeur front-end, <span>EasyNode</span></h3>
             <p class="row__dates"><time datetime="2024-11">nov. 2024</time> – <time datetime="2026-02">févr. 2026</time></p>
@@ -474,7 +474,7 @@
           </div>
         </li>
         <li>
-          <div class="row__head"><p class="row__year" aria-hidden="true">2015</p></div>
+          <div class="row__head"><p class="row__year" accent aria-hidden="true">2015</p></div>
           <div class="row__body">
             <h3 class="row__role">Développeur front-end, UI designer &amp; expert technique, <span>Conserto</span></h3>
             <p class="row__dates"><time datetime="2015-07">juil. 2015</time> – <time datetime="2024-09">sept. 2024</time></p>
@@ -485,7 +485,7 @@
           </div>
         </li>
         <li>
-          <div class="row__head"><p class="row__year" aria-hidden="true">2012</p></div>
+          <div class="row__head"><p class="row__year" accent aria-hidden="true">2012</p></div>
           <div class="row__body">
             <h3 class="row__role">Développeur front-end, <span>Raccourci</span></h3>
             <p class="row__dates"><time datetime="2012-06">juin 2012</time> – <time datetime="2015-07">juil. 2015</time></p>
@@ -498,18 +498,18 @@
       </ol>
     </section>
 
-    <div class="grid"><svg class="rule" data-rule></svg></div>
+    <div grid><svg class="rule" data-rule></svg></div>
 
-    <section id="contact" class="contact section grid">
+    <section id="contact" class="contact" grid section>
       <svg class="contact__rings" data-rings></svg>
       <div class="sec-head">
-        <h2 class="section-title">Un projet en tête ?</h2>
+        <h2 section-title>Un projet en tête ?</h2>
         <p>
           Un site à créer ou à refondre, des maquettes, un renfort sur votre équipe, un audit ?
           Le premier échange est gratuit et sans engagement.
         </p>
       </div>
-      <a class="contact__big display" href="mailto:contact@corentingautier.pro">Écrivez-moi<br>par email</a>
+      <a class="contact__big" display href="mailto:contact@corentingautier.pro">Écrivez-moi<br>par email</a>
       <ul class="contact__links">
         <li><a href="mailto:contact@corentingautier.pro">contact@corentingautier.pro</a></li>
         <li><a href="https://github.com/corentin-gautier" rel="me noopener" target="_blank">GitHub</a></li>
@@ -528,7 +528,7 @@
     <button class="lightbox__btn lightbox__next" type="button" data-lightbox-step="1" aria-label="Image suivante">→</button>
   </dialog>
 
-  <footer class="site-footer grid">
+  <footer class="site-footer" grid>
     <p>© 2026 Corentin Gautier, web designer et développeur front-end freelance à Bordeaux.</p>
     <p>Site statique, sans cookie ni traceur. <a href="/mentions-legales.html">Mentions légales</a></p>
   </footer>

@@ -166,7 +166,7 @@
 
   /* Grid: twelve columns, content capped at the page width; the secondary axis is column 7 */
 
-  .grid {
+  [grid] {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: var(--gap);
@@ -176,12 +176,12 @@
     padding-inline: var(--gutter);
   }
 
-  .grid > * {
+  [grid] > * {
     grid-column: 1 / -1;
   }
 
   /* Runs full width, its content keeps the page's measure */
-  .grid--band {
+  [grid="band"] {
     max-width: none;
     padding-inline: max(var(--gutter), (100% - var(--page)) / 2 + var(--gutter));
   }
@@ -201,26 +201,26 @@
     grid-column: 1 / -1;
   }
 
-  .section {
+  [section] {
     padding-block: var(--section);
   }
 
   /* One tone lighter, for a section that stands apart */
-  .band {
+  [band] {
     --line: #2e2e2a;
     background: var(--band);
   }
 
   /* Type */
 
-  .display {
+  [display] {
     font-size: var(--t-display);
     font-weight: 700;
     line-height: 0.93;
     letter-spacing: -0.055em;
   }
 
-  .title {
+  [title] {
     font-size: var(--t-title);
     font-weight: 650;
     line-height: 1.05;
@@ -229,13 +229,13 @@
   }
 
   /* Section titles speak in the serif */
-  .section-title {
+  [section-title] {
     font: italic 400 var(--t-title)/1.1 var(--serif);
     letter-spacing: -0.01em;
     text-wrap: balance;
   }
 
-  .subtitle {
+  [subtitle] {
     font: italic 400 var(--t-card)/1.2 var(--serif);
   }
 
@@ -252,16 +252,21 @@
     letter-spacing: -0.08em;
   }
 
-  .muted {
+  /* Utilities are attributes, components are classes: <p muted small>, <span accent>, <section grid section> */
+  [accent] {
+    color: var(--accent);
+  }
+
+  [muted] {
     color: var(--muted);
   }
 
-  .small {
+  [small] {
     font-size: var(--t-small);
   }
 
   /* Small mono labels: a source, a date, a caption */
-  .tag {
+  [tag] {
     color: var(--muted);
     font: var(--t-tag)/1.5 var(--mono);
     letter-spacing: 0.02em;
@@ -270,7 +275,7 @@
   /* The lime marker */
   /* The marked word: lime, in a thin frame like a selection in a design tool.
      Its own line box, so the frame neither crowds the letters nor overlaps the lines around it */
-  .mark {
+  [mark] {
     display: inline-block;
     margin-inline-end: 0.04em;
     padding: 0.04em 0.1em 0.1em;
@@ -467,10 +472,6 @@
     text-decoration: underline;
   }
 
-  .row__title--accent {
-    color: var(--accent);
-  }
-
   .row__body .chips {
     margin-bottom: 0.7rem;
   }
@@ -563,7 +564,7 @@
     font-weight: 600;
   }
 
-  .list .tag {
+  .list [tag] {
     margin-left: 0.4rem;
     white-space: nowrap;
   }
@@ -700,8 +701,8 @@
   }
 
   /* A band's own background already separates it: no rule right before or after one */
-  .band + :has(> .rule:only-child),
-  :has(> .rule:only-child):has(+ .band) {
+  [band] + :has(> .rule:only-child),
+  :has(> .rule:only-child):has(+ [band]) {
     display: none;
   }
 

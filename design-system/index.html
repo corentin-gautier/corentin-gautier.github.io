@@ -27,7 +27,7 @@
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
 
-  <header class="site-header grid grid--band">
+  <header class="site-header" grid="band">
     <a class="wordmark" href="/">
       <span class="wordmark__mark" aria-hidden="true">
         <svg viewBox="0 0 64 64" width="28" height="28">
@@ -46,35 +46,35 @@
         <li><a href="#use">Use</a></li>
       </ul>
     </nav>
-    <p class="site-header__end tag">v1</p>
+    <p class="site-header__end" tag>v1</p>
   </header>
 
   <main id="content">
 
-    <section class="section grid">
-      <p class="tag">corentingautier.dev/design-system</p>
-      <h1 class="display" style="margin-top:1.25rem">One system,<br>every site,<br>a <span class="mark">light</span> load.</h1>
-      <p class="muted" style="grid-column:1/8;margin-top:2rem">
+    <section grid section>
+      <p tag>corentingautier.dev/design-system</p>
+      <h1 display style="margin-top:1.25rem">One system,<br>every site,<br>a <span mark>light</span> load.</h1>
+      <p muted style="grid-column:1/8;margin-top:2rem">
         Dark, one lime accent, a tight sans set with serif and mono words. One stylesheet in cascade layers, and a small
         module that draws the lines in the page. Shared by the portfolio, its tools' sites and the stream overlay.
       </p>
     </section>
 
-    <div class="grid"><svg class="rule" data-rule></svg></div>
+    <div grid><svg class="rule" data-rule></svg></div>
 
-    <section id="tokens" class="section grid">
+    <section id="tokens" grid section>
       <div class="sec-head">
-        <h2 class="section-title">Tokens</h2>
+        <h2 section-title>Tokens</h2>
         <p>Custom properties on <code>:root</code>. A site overrides any of them in its own CSS.</p>
       </div>
       <div class="swatches">
-        <p class="swatch tag"><span style="background:var(--bg)"></span>--bg #111110</p>
-        <p class="swatch tag"><span style="background:var(--band)"></span>--band #1a1a18</p>
-        <p class="swatch tag"><span style="background:var(--fg)"></span>--fg #f0efe9</p>
-        <p class="swatch tag"><span style="background:var(--muted)"></span>--muted #96958d</p>
-        <p class="swatch tag"><span style="background:var(--line)"></span>--line #2a2a27</p>
-        <p class="swatch tag"><span style="background:var(--line-strong)"></span>--line-strong #3d3d38</p>
-        <p class="swatch tag"><span style="background:var(--accent)"></span>--accent #c8f031</p>
+        <p class="swatch" tag><span style="background:var(--bg)"></span>--bg #111110</p>
+        <p class="swatch" tag><span style="background:var(--band)"></span>--band #1a1a18</p>
+        <p class="swatch" tag><span style="background:var(--fg)"></span>--fg #f0efe9</p>
+        <p class="swatch" tag><span style="background:var(--muted)"></span>--muted #96958d</p>
+        <p class="swatch" tag><span style="background:var(--line)"></span>--line #2a2a27</p>
+        <p class="swatch" tag><span style="background:var(--line-strong)"></span>--line-strong #3d3d38</p>
+        <p class="swatch" tag><span style="background:var(--accent)"></span>--accent #c8f031</p>
       </div>
       <ul class="list" style="margin-top:3rem">
         <li><strong>--page</strong> 84rem, the content width. <strong>--gutter</strong>, <strong>--gap</strong>, <strong>--section</strong> scale with it.</li>
@@ -83,29 +83,29 @@
       </ul>
     </section>
 
-    <section id="type" class="section band grid grid--band">
+    <section id="type" grid="band" section band>
       <div class="sec-head">
-        <h2 class="section-title">Type</h2>
+        <h2 section-title>Type</h2>
         <p>Five sizes plus 12 px mono. The serif speaks in section titles, the mono in labels and keywords.</p>
       </div>
       <div class="specimen">
-        <p class="tag">--t-display · .display</p>
-        <p class="display">Web <span class="voice-design">designer</span> &amp; <span class="voice-code">dev</span></p>
-        <p class="tag">--t-title · .section-title / .title</p>
-        <p class="section-title">A section title in the serif</p>
-        <p class="title">A row title, tight and bold</p>
-        <p class="tag">--t-card · .subtitle / .card__title</p>
-        <p class="subtitle">A smaller serif heading</p>
-        <p class="tag">--t-body / --t-small</p>
-        <p>Body text at 17 px, with a <a href="#type">link</a> and a <span class="mark">marked</span> word.</p>
-        <p class="small muted">Small muted text at 15 px, for descriptions.</p>
-        <p class="tag">.tag: a mono label, a source, a date</p>
+        <p tag>--t-display · [display]</p>
+        <p display>Web <span class="voice-design">designer</span> &amp; <span class="voice-code">dev</span></p>
+        <p tag>--t-title · [section-title] / [title]</p>
+        <p section-title>A section title in the serif</p>
+        <p title>A row title, tight and bold</p>
+        <p tag>--t-card · [subtitle] / .card__title</p>
+        <p subtitle>A smaller serif heading</p>
+        <p tag>--t-body / --t-small</p>
+        <p>Body text at 17 px, with a <a href="#type">link</a> and a <span mark>marked</span> word.</p>
+        <p muted small>Small muted text at 15 px, for descriptions.</p>
+        <p tag>[tag]: a mono label, a source, a date</p>
       </div>
     </section>
 
-    <section id="components" class="section grid">
+    <section id="components" grid section>
       <div class="sec-head">
-        <h2 class="section-title">Components</h2>
+        <h2 section-title>Components</h2>
         <p>Rows, cards, lists, facts and prose share the twelve columns; secondary content sits on the column 7 axis.</p>
       </div>
 
@@ -125,9 +125,9 @@
       </ul>
 
       <div class="split" style="margin-top:4rem">
-        <h3 class="subtitle">.split + .list</h3>
+        <h3 subtitle>.split + .list</h3>
         <ul class="list">
-          <li><strong>A lead-in.</strong> Muted text after it, a rule between items. <a class="tag" href="#components">code</a></li>
+          <li><strong>A lead-in.</strong> Muted text after it, a rule between items. <a tag href="#components">code</a></li>
           <li><strong>Another item.</strong> Principles, side projects, changelog entries.</li>
         </ul>
       </div>
@@ -150,9 +150,9 @@
 
       <div class="split" style="margin-top:4rem">
         <ul class="facts">
-          <li><span class="tag">size</span><strong>4 kB</strong></li>
-          <li><span class="tag">deps</span><strong>0</strong></li>
-          <li><span class="tag">since</span><strong>2019</strong></li>
+          <li><span tag>size</span><strong>4 kB</strong></li>
+          <li><span tag>deps</span><strong>0</strong></li>
+          <li><span tag>since</span><strong>2019</strong></li>
         </ul>
         <div class="actions">
           <a class="button" href="#use">.button</a>
@@ -162,29 +162,29 @@
       </div>
     </section>
 
-    <div class="grid"><svg class="rule" data-rule></svg></div>
+    <div grid><svg class="rule" data-rule></svg></div>
 
-    <section id="lines" class="section grid">
+    <section id="lines" grid section>
       <div class="sec-head">
-        <h2 class="section-title">Lines</h2>
+        <h2 section-title>Lines</h2>
         <p>Drawn by <code>lines.js</code> into empty SVGs: fine strokes in <code>--fg</code>, one in <code>--accent</code>.</p>
       </div>
       <div class="signs">
-        <figure><svg data-sign="design"></svg><figcaption class="tag">design</figcaption></figure>
-        <figure><svg data-sign="wordpress"></svg><figcaption class="tag">wordpress</figcaption></figure>
-        <figure><svg data-sign="hexagon"></svg><figcaption class="tag">hexagon</figcaption></figure>
-        <figure><svg data-sign="phone"></svg><figcaption class="tag">phone</figcaption></figure>
-        <figure><svg data-sign="leaf"></svg><figcaption class="tag">leaf</figcaption></figure>
-        <figure><svg data-sign="sun"></svg><figcaption class="tag">sun</figcaption></figure>
-        <figure><svg data-sign="ripple"></svg><figcaption class="tag">ripple</figcaption></figure>
-        <figure><svg data-sign="triangle"></svg><figcaption class="tag">triangle</figcaption></figure>
-        <figure><svg data-sign="diamond"></svg><figcaption class="tag">diamond</figcaption></figure>
+        <figure><svg data-sign="design"></svg><figcaption tag>design</figcaption></figure>
+        <figure><svg data-sign="wordpress"></svg><figcaption tag>wordpress</figcaption></figure>
+        <figure><svg data-sign="hexagon"></svg><figcaption tag>hexagon</figcaption></figure>
+        <figure><svg data-sign="phone"></svg><figcaption tag>phone</figcaption></figure>
+        <figure><svg data-sign="leaf"></svg><figcaption tag>leaf</figcaption></figure>
+        <figure><svg data-sign="sun"></svg><figcaption tag>sun</figcaption></figure>
+        <figure><svg data-sign="ripple"></svg><figcaption tag>ripple</figcaption></figure>
+        <figure><svg data-sign="triangle"></svg><figcaption tag>triangle</figcaption></figure>
+        <figure><svg data-sign="diamond"></svg><figcaption tag>diamond</figcaption></figure>
       </div>
     </section>
 
-    <section id="use" class="section band grid grid--band">
+    <section id="use" grid="band" section band>
       <div class="sec-head">
-        <h2 class="section-title">Use</h2>
+        <h2 section-title>Use</h2>
         <p>Two files, cached once for every site on corentingautier.dev.</p>
       </div>
       <div class="prose">
@@ -195,8 +195,8 @@
           <code>lines.js</code> is only needed on pages that show line drawings.</p>
         <h3>Markup</h3>
         <ul>
-          <li><code>&lt;section class="section grid"&gt;</code>, or <code>band grid grid--band</code> for a full-width band.</li>
-          <li><code>.sec-head</code>, <code>.rows</code>, <code>.cards</code> and <code>.split</code> sit inside a <code>.grid</code>: they reuse its columns.</li>
+          <li>Utilities are attributes, components are classes: <code>&lt;section grid section&gt;</code>, <code>&lt;section grid="band" section band&gt;</code> for a full-width band, <code>&lt;p muted small&gt;</code>, <code>&lt;span accent&gt;</code>.</li>
+          <li><code>.sec-head</code>, <code>.rows</code>, <code>.cards</code> and <code>.split</code> sit inside a <code>[grid]</code>: they reuse its columns.</li>
           <li><code>&lt;svg data-sign="leaf"&gt;</code>, <code>data-waves</code>, <code>data-rule</code>, <code>data-rings</code> for the drawings.</li>
         </ul>
       </div>
@@ -204,7 +204,7 @@
 
   </main>
 
-  <footer class="site-footer grid">
+  <footer class="site-footer" grid>
     <p>© 2026 Corentin Gautier</p>
     <p>ds.css · lines.js · <a href="/">corentingautier.dev</a></p>
   </footer>
