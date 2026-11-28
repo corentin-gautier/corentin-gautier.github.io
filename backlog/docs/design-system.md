@@ -14,6 +14,7 @@ The shared look of the portfolio, the tool sites (Snap Carousel, No Thanks, Core
 | `lines.js` | ES module that draws the line art into empty SVGs on import; `draw(root)` redraws a subtree |
 | `sign-wordpress.js` | The official WordPress W and its offsets, loaded by `lines.js` only when a page shows that sign |
 | `tools/sign-wordpress.py` | Rebuilds `sign-wordpress.js` (usage in its header) |
+| `tools/figcraft/build.sh` | Rebuilds the FigCraft mockup `design/portfolio.figcraft` from the site itself: a Design system page (colour variables bound to every layer, text styles, signs, hero drawings, components) and a Portfolio page at 1440 and 390, as editable layers. Run it after a design change. `design/` is gitignored. |
 
 The build minifies them into `dist/design-system/`; `tools/` is not published.
 

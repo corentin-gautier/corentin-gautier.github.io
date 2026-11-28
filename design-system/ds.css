@@ -486,10 +486,6 @@
     border-top: 1px solid var(--line);
   }
 
-  .rows > li:last-child {
-    border-bottom: 1px solid var(--line);
-  }
-
   .row__head {
     gap: 1.5rem;
   }
@@ -588,10 +584,6 @@
   .list > li {
     padding-block: 1rem;
     border-top: 1px solid var(--line);
-  }
-
-  .list > li:last-child {
-    border-bottom: 1px solid var(--line);
   }
 
   .list strong,
