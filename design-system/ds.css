@@ -672,6 +672,34 @@
     height: 1.75rem;
   }
 
+  /* Ko-fi: one band right after the hero, a cup and a serif title left, the text and a button on the column 7 axis */
+  .support {
+    align-items: center;
+    row-gap: 1.25rem;
+    padding-block: clamp(2.5rem, calc(4.5 * var(--vw)), 4rem);
+  }
+
+  .support__lead {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .support__cup {
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .support__body p {
+    color: var(--muted);
+    font-size: var(--t-small);
+  }
+
+  .support__body .button {
+    margin-top: 1rem;
+  }
+
   /* From the stream overlay */
 
   /* Crop marks at the corners, as on a drawing (--crop-l length, --crop-t thickness, --crop-gap offset) */
@@ -759,13 +787,15 @@
 
     .sec-head > :first-child,
     .row__head,
+    .support__lead,
     .split > :first-child,
     .site-footer > :first-child {
       grid-column: 1 / 7;
     }
 
     .sec-head > :nth-child(2),
-    .row__body {
+    .row__body,
+    .support__body {
       grid-column: 7 / 12;
     }
 

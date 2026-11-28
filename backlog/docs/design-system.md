@@ -40,7 +40,7 @@ The build minifies them into `dist/design-system/`; `tools/` is not published.
 
 ## Components
 
-`.site-header` (`.wordmark`, `.nav`, `.site-header__end`), `.section`, `.band`, `.sec-head`, `.display`, `.title`, `.section-title`, `.subtitle`, `.voice-design`, `.voice-code`, `.tag`, `.mark`, `.chips`, `.cta`, `.button` (`--ghost`), `.links`, `.rows` (`.row__head`, `.row__title`, `--accent`, `.row__body`, `.row__year`), `.cards` (`.card__media`, `.card__title`), `.list`, `.facts`, `.split`, `.prose`, `.frame`, `.rule`, `.site-footer`, `.skip-link`, `.visually-hidden`.
+`.site-header` (`.wordmark`, `.nav`, `.site-header__end`), `.section`, `.band`, `.sec-head`, `.display`, `.title`, `.section-title`, `.subtitle`, `.voice-design`, `.voice-code`, `.tag`, `.mark`, `.chips`, `.cta`, `.button` (`--ghost`), `.links`, `.rows` (`.row__head`, `.row__title`, `--accent`, `.row__body`, `.row__year`), `.cards` (`.card__media`, `.card__title`), `.list`, `.facts`, `.split`, `.prose`, `.frame`, `.rule`, `.support` (the Ko-fi band, right after the hero: `.support__lead` with `.support__cup` and a `.subtitle`, `.support__body` with the text and a `.button`), `.site-footer`, `.skip-link`, `.visually-hidden`.
 
 ## Line art
 
