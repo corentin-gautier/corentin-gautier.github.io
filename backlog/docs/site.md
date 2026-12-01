@@ -35,3 +35,7 @@ Freelance web designer and front-end developer in Bordeaux, since 2012. Audience
 
 - French; the voice is first person, with a few light asides.
 - Pricing section taken off for now; the eco-design audit stays, without accessibility.
+
+## Share image
+
+`assets/img/og-image.jpg` (1200 × 630, Open Graph and structured data) is rendered from `tools/og-image/og.html`, set with the design system. After a change to the hero or the design system, run `tools/og-image/build.sh`.
