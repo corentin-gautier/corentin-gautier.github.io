@@ -1,5 +1,6 @@
 // Line drawings of the design system, computed in the page rather than downloaded.
 // Mark an empty <svg> and load this module; it draws on import, and draw(root) redraws inside a new subtree.
+// A hero's <svg> that already holds its drawing (inlined by the build, tools/inline-lines.mjs) is left as is.
 //   <svg class="lines" data-waves></svg>        a hero's background: stacked waves, or a theme (noise, cookie, blocks, slides)
 //   <svg class="lines rule" data-rule></svg>    a wave that settles into a straight line (between sections)
 //   <svg class="lines" data-rings></svg>        concentric arcs from the bottom edge, one in the accent
@@ -179,7 +180,7 @@ async function sign(svg, seed) {
 }
 
 export function draw(root = document) {
-  root.querySelectorAll('svg[data-waves]').forEach(hero);
+  root.querySelectorAll('svg[data-waves]:empty').forEach(hero); // the build may have drawn them already
   root.querySelectorAll('svg[data-rule]').forEach(rule);
   root.querySelectorAll('svg[data-rings]').forEach(rings);
   root.querySelectorAll('svg[data-sign]').forEach((svg, i) => sign(svg, i + 1));

@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { transform } from 'esbuild';
 import { minify } from 'html-minifier-terser';
 import { REDIRECTS, redirectPage } from './redirects.mjs';
+import { inlineLines } from './inline-lines.mjs';
 
 export const ROOT = fileURLToPath(new URL('..', import.meta.url));
 export const DIST = `${ROOT}dist/`;
@@ -28,7 +29,7 @@ export async function build() {
 
   for (const page of PAGES) {
     const html = await readFile(ROOT + page, 'utf8');
-    const minified = await minify(minifyJsonLd(html), {
+    const minified = await minify(inlineLines(minifyJsonLd(html)), {
       collapseWhitespace: true,
       conservativeCollapse: true,
       removeComments: true,

@@ -16,6 +16,7 @@ type: guide
 ## Build (`tools/build.mjs`)
 
 - Copies `assets/`, `favicon.svg`, `robots.txt`, the sitemaps, `.nojekyll`.
+- Draws the heroes' waves (`<svg data-waves>`) into the HTML as compact Bézier paths (`tools/inline-lines.mjs`): the first screen shows them without waiting for `lines.js`, which leaves a non-empty `<svg>` alone. About 4 kB gzip on `index.html`; in `npm run dev` the script still draws them.
 - Minifies the listed pages (`index.html`, `404.html`, `mentions-legales.html`) with html-minifier-terser, JSON-LD included; CSS with esbuild.
 - A new page or root file must be added to its list there. `stream/` is never copied.
 - Writes the redirect pages (below).
