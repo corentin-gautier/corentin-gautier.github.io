@@ -38,4 +38,4 @@ Freelance web designer and front-end developer in Bordeaux, since 2012. Audience
 
 ## Share image
 
-`assets/img/og-image.jpg` (1200 × 630, Open Graph and structured data) is rendered from `tools/images/og-image.html`, set with the design system. After a change to the hero or the design system, run `tools/images/build.sh` (it also renders the Google Business Profile cover and logo into the gitignored `design/google-business/`).
+`assets/img/og-image.jpg` (1200 × 630, Open Graph and structured data) is rendered from `tools/images/og-image.html`, set with the design system. After a change to the hero or the design system, run `tools/images/build.sh`, then bump the `?v=` of the image URL in `index.html` (og:image and structured data): LinkedIn and others cache the image by its URL (it also renders the Google Business Profile cover and logo into the gitignored `design/google-business/`).
